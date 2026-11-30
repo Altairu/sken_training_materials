@@ -77,6 +77,7 @@ nav:
           - Altair_solenoid_valve_V1: training_materials/講習資料/回路/新モジュール/Altair_solenoid_valve_V1/Altair_solenoid_valve_V1.md
         - Kicad環境構築: training_materials/講習資料/回路/環境構築.md
         - Kicad使い方: training_materials/講習資料/回路/回路講習0.md
+        - CNCによるプリント基板加工: training_materials/講習資料/回路/切削/CNC切削1.md
         - 回路講習1: training_materials/講習資料/回路/回路講習1スライド.md
         - 回路講習2: training_materials/講習資料/回路/回路講習2スライド.md
         - 回路講習3: training_materials/講習資料/回路/回路講習4.md
