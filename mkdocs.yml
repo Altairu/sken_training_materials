@@ -53,13 +53,9 @@ nav:
         - ROS2講習2: training_materials/講習資料/ROS 2/ROS2_2.md
         - ROS2講習3: training_materials/講習資料/ROS 2/ROS2_3.md
         - ROS2ロボコン2024: training_materials/講習資料/ROS 2/ROS2_ロボコン1.md
-    - python3:
-        - python3環境構築: training_materials/講習資料/python3/python3_事始.md
-        - python3_1: training_materials/講習資料/python3/python3講習1.md
-        - python3_2: training_materials/講習資料/python3/python3講習2.md
-        - python3_3: training_materials/講習資料/python3/python3講習3.md
-        - python3_4: training_materials/講習資料/python3/python3講習4.md
-        - python3_5: training_materials/講習資料/python3/python3講習5.md
+    - CNC加工:
+        - AltairCAM:CNCによるプリント基板加工: training_materials/講習資料/回路/切削/CNC切削1.md
+        - NCVC:CNCによるプリント基板加工: training_materials/講習資料/回路/切削/CNC切削1-1.md
     - 回路:
         - 旧モジュール: 
           - AltairCANShieldV1: training_materials/講習資料/回路/旧モジュール/ALTAIR_CAN_SHIELD _V1/ALTAIR_CAN_SHIELD _V1.md
@@ -105,6 +101,13 @@ nav:
         - CH552:
           - CH552_1: training_materials/講習資料/CH552/CH552_1.md
           - CH552_2: training_materials/講習資料/CH552/CH552_2.md
+    - python3:
+        - python3環境構築: training_materials/講習資料/python3/python3_事始.md
+        - python3_1: training_materials/講習資料/python3/python3講習1.md
+        - python3_2: training_materials/講習資料/python3/python3講習2.md
+        - python3_3: training_materials/講習資料/python3/python3講習3.md
+        - python3_4: training_materials/講習資料/python3/python3講習4.md
+        - python3_5: training_materials/講習資料/python3/python3講習5.md
     - 1年体験入部: training_materials/講習資料/1年体験入部/S-ken体験入部制御班Lちか.md
     - pid: training_materials/講習資料/pid/pid.md
     - ubuntu: training_materials/講習資料/ubuntu/ubuntu1.md
