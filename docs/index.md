@@ -27,12 +27,10 @@
   ロボット製作に用いる金属や樹脂材料の特性と選定、たわみ計算
 * [リンク講習](training_materials/機械班/リンク講習/リンク.md)  
   リンク機構の基礎理論と歩行機構などの実践的な設計手法
+* [RoboMasterモーター](training_materials/機械班/RoboMasterモーター/RoboMasterモーター.md)  
+  RoboMasterモーターの基本仕様と制御方法
 
 ### 電気班資料
-
-#### 電気班はじめに
-* [電気班README](training_materials/講習資料/電気班README/電気班README.md)  
-  電気班に入ったらまず読むべき資料 / モジュール概要や配線製作、開発環境の準備など
 
 #### Altair モジュールシステム
 新モジュール使い方 [README](https://github.com/Altairu/Altair_module_system/blob/main/README.md)
@@ -44,6 +42,9 @@
     * [ファームウェアと通信仕様](training_materials/講習資料/モジュール/03_ファームウェアと通信仕様.md)
     * [ROS2フレームワークとGUI](training_materials/講習資料/モジュール/04_ROS2フレームワークとGUI.md)
     * [モジュール使い方 / CubeIDE編](training_materials/講習資料/STM32CubeIDE/4/モジュール使い方.md)
+    * [Altair_module_system_control 導入編](training_materials/講習資料/ROS%202/モジュール制御/Altair_module_system_control.md)
+    * [altair_framework使い方 導入編](training_materials/講習資料/ROS%202/モジュール制御/altair_framework.md)
+    * [altair_framework使い方 実践編](training_materials/講習資料/ROS%202/モジュール制御/altair_framework2.md)
 
 * 新モジュール
     * [AltairMD V8](training_materials/講習資料/回路/新モジュール/AltairMD_V8/AltairMD_V8.md): モータドライバモジュール V8
@@ -64,6 +65,7 @@
 #### 回路設計講習
 * [KiCad環境構築](training_materials/講習資料/回路/環境構築.md)
 * [KiCad使い方 / 回路講習0](training_materials/講習資料/回路/回路講習0.md)
+* [CNCによるプリント基板加工](training_materials/講習資料/回路/切削/CNC切削1.md)
 * [回路講習1 スライド](training_materials/講習資料/回路/回路講習1スライド.md)
 * [回路講習2 スライド](training_materials/講習資料/回路/回路講習2スライド.md)
 * [回路講習3](training_materials/講習資料/回路/回路講習4.md)
