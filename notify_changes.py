@@ -14,7 +14,7 @@ if not DISCORD_WEBHOOK_URL:
 def get_latest_commit_message():
     try:
         result = subprocess.run(
-            ["git", "log", "-1", "--pretty=%h %s - %an"],
+            ["git", "log", "-1", "--pretty=%B%n更新者: %an"],
             capture_output=True,
             text=True
         )
