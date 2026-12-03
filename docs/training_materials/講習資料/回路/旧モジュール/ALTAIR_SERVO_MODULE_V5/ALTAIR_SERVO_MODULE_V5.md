@@ -11,4 +11,4 @@ https://github.com/Altairu/ALTAIR_SERVO_MODULE_V5
 ![alt text](image-1.png)
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

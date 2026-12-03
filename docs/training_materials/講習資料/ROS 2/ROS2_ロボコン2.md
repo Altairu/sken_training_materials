@@ -126,11 +126,16 @@ import os
 # UIファイルのパス
 UI_PATH = "/home/altair/hoge_ws/src/robot_pkg/UI.txt"
 
+
 class WebSocketNode(Node):
     def __init__(self):
-        super().__init__('web_socket_node')
-        self.publisher_ = self.create_publisher(Float32MultiArray, 'target_position', 10)
-        self.subscriber_ = self.create_subscription(Float32MultiArray, 'estimated_position', self.position_callback, 10)
+        super().__init__("web_socket_node")
+        self.publisher_ = self.create_publisher(
+            Float32MultiArray, "target_position", 10
+        )
+        self.subscriber_ = self.create_subscription(
+            Float32MultiArray, "estimated_position", self.position_callback, 10
+        )
         self.current_position = [0.0, 0.0, 0.0]
         self.client_socket = None  # WebSocket クライアント
 
@@ -140,24 +145,24 @@ class WebSocketNode(Node):
         self.app.add_websocket_route("/ws", self.websocket_endpoint)
 
     async def get_ui(self):
-        """ UI（UI.txt）を表示 """
+        """UI（UI.txt）を表示"""
         if os.path.exists(UI_PATH):
-            with open(UI_PATH, 'r', encoding='utf-8') as f:
+            with open(UI_PATH, "r", encoding="utf-8") as f:
                 return HTMLResponse(content=f.read())
         return HTMLResponse(content="<h1>UI Not Found</h1>", status_code=404)
 
     async def websocket_endpoint(self, websocket: WebSocket):
-        """ WebSocket 通信のエンドポイント """
+        """WebSocket 通信のエンドポイント"""
         await websocket.accept()
         self.client_socket = websocket  # WebSocket クライアントを保存
         try:
             while True:
                 data = await websocket.receive_text()
-                if data in ['1', '2', '3']:
+                if data in ["1", "2", "3"]:
                     target_positions = {
-                        '1': [0.0, 0.0, 0.0],
-                        '2': [10.0, 0.0, 0.0],
-                        '3': [10.0, 10.0, 0.0]
+                        "1": [0.0, 0.0, 0.0],
+                        "2": [10.0, 0.0, 0.0],
+                        "3": [10.0, 10.0, 0.0],
                     }
                     msg = Float32MultiArray()
                     msg.data = target_positions[data]
@@ -181,13 +186,15 @@ class WebSocketNode(Node):
             except:
                 self.client_socket = None
 
+
 def ros2_thread(node):
     rclpy.spin(node)
+
 
 def main():
     rclpy.init()
     node = WebSocketNode()
-    
+
     # ROS2 ノードを別スレッドで実行
     ros_thread = threading.Thread(target=ros2_thread, args=(node,))
     ros_thread.start()
@@ -195,9 +202,9 @@ def main():
     # FastAPI サーバーを起動
     uvicorn.run(node.app, host="0.0.0.0", port=8000)
 
-if __name__ == '__main__':
-    main()
 
+if __name__ == "__main__":
+    main()
 ```
 
 UIの例
@@ -271,13 +278,18 @@ from rclpy.node import Node
 from std_msgs.msg import Float32MultiArray
 import math
 
+
 class ControllerNode(Node):
     def __init__(self):
-        super().__init__('robot_controller')
-        self.publisher_ = self.create_publisher(Float32MultiArray, 'cmd_vel', 10)
-        self.create_subscription(Float32MultiArray, 'estimated_position', self.position_callback, 10)
-        self.create_subscription(Float32MultiArray, 'target_position', self.target_callback, 10)
-        
+        super().__init__("robot_controller")
+        self.publisher_ = self.create_publisher(Float32MultiArray, "cmd_vel", 10)
+        self.create_subscription(
+            Float32MultiArray, "estimated_position", self.position_callback, 10
+        )
+        self.create_subscription(
+            Float32MultiArray, "target_position", self.target_callback, 10
+        )
+
         self.current_position = [0.0, 0.0, 0.0]
         self.target_position = [0.0, 0.0, 0.0]
         self.Kp = 1.0  # PID ゲイン
@@ -307,6 +319,7 @@ class ControllerNode(Node):
 
         self.get_logger().info(f"Published Velocities: Vx={Vx}, Vy={Vy}, Omega={omega}")
 
+
 def main():
     rclpy.init()
     node = ControllerNode()
@@ -314,7 +327,8 @@ def main():
     node.destroy_node()
     rclpy.shutdown()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
 ```
 
@@ -329,23 +343,29 @@ from std_msgs.msg import Float32MultiArray
 import serial
 import struct
 
+
 class SerialReadNode(Node):
     def __init__(self):
-        super().__init__('serial_read_node')
-        self.publisher_ = self.create_publisher(Float32MultiArray, 'estimated_position', 10)
-        self.ser = serial.Serial('/dev/ttyACM0', 115200, timeout=1)
+        super().__init__("serial_read_node")
+        self.publisher_ = self.create_publisher(
+            Float32MultiArray, "estimated_position", 10
+        )
+        self.ser = serial.Serial("/dev/ttyACM0", 115200, timeout=1)
         self.create_timer(0.1, self.read_serial_data)
 
     def read_serial_data(self):
         if self.ser.in_waiting >= 14:
             header = self.ser.read(2)
-            if header == b'\xA5\xA5':
+            if header == b"\xa5\xa5":
                 data = self.ser.read(12)
-                X, Y, theta = struct.unpack('fff', data)
+                X, Y, theta = struct.unpack("fff", data)
                 msg = Float32MultiArray()
                 msg.data = [X, Y, theta]
                 self.publisher_.publish(msg)
-                self.get_logger().info(f"Received Position: X={X}, Y={Y}, Theta={theta}")
+                self.get_logger().info(
+                    f"Received Position: X={X}, Y={Y}, Theta={theta}"
+                )
+
 
 def main():
     rclpy.init()
@@ -354,7 +374,8 @@ def main():
     node.destroy_node()
     rclpy.shutdown()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
 ```
 
@@ -369,17 +390,23 @@ from std_msgs.msg import Float32MultiArray
 import serial
 import struct
 
+
 class SerialSendNode(Node):
     def __init__(self):
-        super().__init__('serial_send_node')
-        self.subscription = self.create_subscription(Float32MultiArray, 'cmd_vel', self.send_serial_data, 10)
-        self.ser = serial.Serial('/dev/ttyACM0', 115200, timeout=1)
+        super().__init__("serial_send_node")
+        self.subscription = self.create_subscription(
+            Float32MultiArray, "cmd_vel", self.send_serial_data, 10
+        )
+        self.ser = serial.Serial("/dev/ttyACM0", 115200, timeout=1)
 
     def send_serial_data(self, msg):
-        header = b'\xA5\xA5'
-        data = struct.pack('fff', msg.data[0], msg.data[1], msg.data[2])
+        header = b"\xa5\xa5"
+        data = struct.pack("fff", msg.data[0], msg.data[1], msg.data[2])
         self.ser.write(header + data)
-        self.get_logger().info(f"Sent Velocity: Vx={msg.data[0]}, Vy={msg.data[1]}, Omega={msg.data[2]}")
+        self.get_logger().info(
+            f"Sent Velocity: Vx={msg.data[0]}, Vy={msg.data[1]}, Omega={msg.data[2]}"
+        )
+
 
 def main():
     rclpy.init()
@@ -388,7 +415,8 @@ def main():
     node.destroy_node()
     rclpy.shutdown()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
 ```
 
@@ -496,4 +524,4 @@ ros2 topic echo /cmd_vel
   ```
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

@@ -49,6 +49,7 @@ class Car:
         else:
             print("You can't roll back an odometer!")
 
+
 # インスタンスの作成
 my_car = Car("Toyota", "Camry", 2022)
 
@@ -76,6 +77,7 @@ class ElectricCar(Car):
     def describe_battery(self):
         return f"Battery size: {self.battery_size} kWh"
 
+
 # ElectricCarクラスのインスタンス化
 my_electric_car = ElectricCar("Tesla", "Model S", 2023, 100)
 
@@ -84,10 +86,9 @@ print(my_electric_car.get_info())  # 出力: 2023 Tesla Model S
 
 # 拡張されたメソッドの呼び出し
 print(my_electric_car.describe_battery())  # 出力: Battery size: 100 kWh
-
 ```
 ここでは、`ElectricCar`クラスが`Car`クラスを継承しており、新しい機能である`describe_battery`メソッドを追加している
 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

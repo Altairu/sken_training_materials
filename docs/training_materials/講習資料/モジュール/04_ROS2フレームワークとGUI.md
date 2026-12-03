@@ -13,4 +13,4 @@
 - [wiki](https://github.com/Altairu/altair_framework/wiki)
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

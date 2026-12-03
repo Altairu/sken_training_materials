@@ -12,6 +12,7 @@ def fibonacci(max_value):
         a, b = b, a + b
     return sequence
 
+
 print(fibonacci(10))
 ```
 
@@ -27,6 +28,7 @@ def odd_even():
         else:
             print(f"{i}:奇数")
 
+
 odd_even()
 ```
 
@@ -37,6 +39,7 @@ odd_even()
 ```python
 def is_palindrome(s):
     return s == s[::-1]
+
 
 word = input("文字列を入力してください: ")
 if is_palindrome(word):
@@ -56,6 +59,7 @@ def factorial(n):
     else:
         return n * factorial(n - 1)
 
+
 number = int(input("数を入力してください: "))
 print(factorial(number))
 ```
@@ -69,6 +73,7 @@ def multiples_of_3_and_5():
     result = [i for i in range(101) if i % 3 == 0 or i % 5 == 0]
     print(result)
 
+
 multiples_of_3_and_5()
 ```
 
@@ -80,6 +85,7 @@ multiples_of_3_and_5()
 def remove_duplicates(lst):
     return list(set(lst))
 
+
 lst = [1, 2, 2, 3, 4, 4, 5]
 print(remove_duplicates(lst))
 ```
@@ -90,9 +96,10 @@ print(remove_duplicates(lst))
 
 ```python
 def count_vowels(sentence):
-    vowels = 'aeiou'
+    vowels = "aeiou"
     count = sum(1 for char in sentence if char.lower() in vowels)
     return count
+
 
 sentence = input("文章を入力してください: ")
 print(f"母音の数: {count_vowels(sentence)}")
@@ -102,4 +109,4 @@ print(f"母音の数: {count_vowels(sentence)}")
 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

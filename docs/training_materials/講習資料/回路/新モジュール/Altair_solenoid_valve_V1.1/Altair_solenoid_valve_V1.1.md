@@ -20,4 +20,4 @@ CANとリセットスイッチ部分を変更しました CANのICを代えて�
 ![alt text](image-3.png)
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

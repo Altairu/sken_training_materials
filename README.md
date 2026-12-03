@@ -6,49 +6,28 @@ https://Altairu.github.io/sken_training_materials/
 使い方に関しては，サイト内の「wiki使い方」をご覧ください・
 
 ```bash
-mkdocs gh-deploy
-
-& "$env:USERPROFILE\AppData\Roaming\Python\Python311\Scripts\mkdocs.exe" gh-deploy
-
+zensical serve
 ```
 
 ## 必要な環境構築
 
-1. **Python のインストール**  
-   Python 3.8 以上が必要です。以下のコマンドでインストールを確認してください。
-   ```bash
-   python3 --version
-   ```
+* Python のインストール
+  Python 3.10 以上が必要です。以下のコマンドでインストールを確認してください。
+  ```bash
+  python3 --version
+  ```
 
-2. **`pip` のインストール**  
-   Python パッケージマネージャー `pip` をインストールします。
-   ```bash
-   sudo apt update
-   sudo apt install python3-pip
-   ```
+* Zensical のインストール
+  ```bash
+  pip install zensical
+  ```
+  uv を利用している場合はインストール不要で `uvx zensical serve` を実行できます。
 
-3. **`mkdocs` とテーマのインストール**  
-   MkDocs と Material for MkDocs をインストールします。
-   ```bash
-   pip install mkdocs
-   pip install mkdocs-material
-   ```
-
-4. **必要なパッケージのバージョン確認**  
-   以下のバージョンがインストールされていることを確認してください。
-   ```
-   python                       3.9.5
-   mkdocs                       1.4.2
-   mkdocs-material              8.5.11
-   mkdocs-material-extentions   1.1.1
-   pymdown-extensions           9.9
-   ```
-
-5. **ローカルサーバーの起動**  
-   以下のコマンドでローカルサーバーを起動し、サイトを確認できます。
-   ```bash
-   mkdocs serve
-   ```
+* ローカルサーバーの起動
+  以下のコマンドでローカルサーバーを起動し、サイトを確認できます。
+  ```bash
+  zensical serve
+  ```
 
 ## 資料追加の手順
 
@@ -65,11 +44,11 @@ mkdocs gh-deploy
 3. **ローカルで確認する**  
    以下のコマンドを実行してローカルサーバーを起動し、変更を確認します。
    ```bash
-   mkdocs serve
+   zensical serve
    ```
 
 4. **変更をコミットしてプッシュする**  
-   変更を Git にコミットして GitHub にプッシュすると、GitHub Actions により自動的にデプロイ（`mkdocs gh-deploy`）が行われます。
+   変更を Git にコミットして GitHub にプッシュすると、GitHub Actions により自動的にデプロイが行われます。
    ```bash
    git add .
    git commit -m "新しい資料を追加"

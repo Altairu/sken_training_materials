@@ -1,0 +1,9 @@
+# Zensical / MkDocs ビルド出力
+site/
+.cache/
+
+# Python 仮想環境・キャッシュ
+.venv/
+venv/
+__pycache__/
+*.pyc

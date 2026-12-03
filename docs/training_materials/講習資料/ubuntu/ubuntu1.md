@@ -300,4 +300,4 @@ altair oppy existing_script.py
 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

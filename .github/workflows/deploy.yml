@@ -1,4 +1,4 @@
-name: Deploy MkDocs
+name: Deploy Zensical
 
 on:
   push:
@@ -16,19 +16,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configure Git Credentials
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: 3.x
 
       - name: Install dependencies
-        run: |
-          pip install mkdocs mkdocs-material mkdocs-material-extensions pymdown-extensions
+        run: pip install zensical
+
+      - name: Build site
+        run: zensical build --clean
 
       - name: Deploy to GitHub Pages
-        run: mkdocs gh-deploy --force
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site

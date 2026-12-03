@@ -3,7 +3,7 @@
 
 ![alt text](images/altair.png)
 
-こんにちは、**Shion Noguchi** です。  
+こんにちは、**Altair** です。  
 私はロボコンで主に制御と回路の担当として活動してきました。
 
 
@@ -44,4 +44,4 @@
 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

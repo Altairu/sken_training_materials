@@ -52,4 +52,4 @@ PCB
 <iframe src="https://pcbkit.io/embed/boards/Altairu/AltairMD_V9" title="AltairMD V9 in PCBKit" width="100%" height="480" style="border:0;border-radius:12px" allow="fullscreen" loading="lazy"></iframe>
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

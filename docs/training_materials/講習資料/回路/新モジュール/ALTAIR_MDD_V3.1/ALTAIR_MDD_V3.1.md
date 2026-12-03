@@ -46,4 +46,4 @@ Altair_MDD_V3からCANとリセットスイッチ部分を変更しました CAN
 ![alt text](image-4.png)
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

@@ -59,12 +59,10 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 コメントアウト
 ```py
-
 # 1つ目のコメント
-one = 1 #2つ目のコメント
+one = 1  # 2つ目のコメント
 # そしてこれが3つ目!
 text = "# これはコメントじゃない。"
-
 ```
 
 
@@ -252,8 +250,8 @@ for 要素 in イテラブル:
 ```py
 count = 0
 while count < 5:
- print(count)
- count += 1
+    print(count)
+    count += 1
 ```
 
 - 0から4までの数字を表示します
@@ -334,4 +332,4 @@ whileはaが10未満の間、以下のコードブロックを繰り返すルー
 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

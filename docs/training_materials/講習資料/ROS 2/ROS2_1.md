@@ -182,32 +182,30 @@ setup.pyを変更しないとノードを実行できません
 ```py
 from setuptools import find_packages, setup
 
-package_name = 'hazimetepkg' # 1.パッケージ名
+package_name = "hazimetepkg"  # 1.パッケージ名
 
 setup(
     name=package_name,
-    version='0.0.0', # 2.パッケージのバージョン
-    packages=find_packages(exclude=['test']),
+    version="0.0.0",  # 2.パッケージのバージョン
+    packages=find_packages(exclude=["test"]),
     data_files=[
-        ('share/ament_index/resource_index/packages',
-            ['resource/' + package_name]),
-        ('share/' + package_name, ['package.xml']),
+        ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
+        ("share/" + package_name, ["package.xml"]),
     ],
-    install_requires=['setuptools'],
+    install_requires=["setuptools"],
     zip_safe=True,
-    maintainer='altair', #3.保守者
-    maintainer_email='Altairu@github.com', #4.保守者のメールアドレス
-    description='TODO: Package description', #5.パッケージの説明
-    license='TODO: License declaration', #6．パッケージのライセンス
-    tests_require=['pytest'], 
-    entry_points={ #7.エントリポイント
-        'console_scripts': [
-            #ノード名=パッケージ名.ノード名:main
-            'hazimetenode = hazimetepkg.hazimetenode:main'#pythonファイルごとに必要
+    maintainer="altair",  # 3.保守者
+    maintainer_email="Altairu@github.com",  # 4.保守者のメールアドレス
+    description="TODO: Package description",  # 5.パッケージの説明
+    license="TODO: License declaration",  # 6．パッケージのライセンス
+    tests_require=["pytest"],
+    entry_points={  # 7.エントリポイント
+        "console_scripts": [
+            # ノード名=パッケージ名.ノード名:main
+            "hazimetenode = hazimetepkg.hazimetenode:main"  # pythonファイルごとに必要
         ],
     },
 )
-
 ```
 エントリポイントを自動生成したければ`--node-name`のオプションをつければよし
 
@@ -217,8 +215,10 @@ setup(
 hazimetenode.pyは自動生成されたプログラムです．
 ```py
 def main():
-    print('Hi from hazimetepkg.')
-if __name__ == '__main__':
+    print("Hi from hazimetepkg.")
+
+
+if __name__ == "__main__":
     main()
 ```
 
@@ -273,17 +273,17 @@ from rclpy.node import Node  # rclpy.node モジュールから Node クラス�
 
 class test1Node(Node):  # test1Nodeクラス
     def __init__(self):
-        print('ノードの生成')
-        super().__init__('test1_node')  # 基底クラスコンストラクタのよび出し
-        self.get_logger().info('アルタイル参上')  # 4. ノードの処理
+        print("ノードの生成")
+        super().__init__("test1_node")  # 基底クラスコンストラクタのよび出し
+        self.get_logger().info("アルタイル参上")  # 4. ノードの処理
 
 
 def main():  # main 関数
-    print('プログラム開始')
-    rclpy.init()               # 2. 初期化
-    node = test1Node()         # 3. ノードの生成
-    rclpy.shutdown()           # 5. 終了処理
-    print('プログラム終了')
+    print("プログラム開始")
+    rclpy.init()  # 2. 初期化
+    node = test1Node()  # 3. ノードの生成
+    rclpy.shutdown()  # 5. 終了処理
+    print("プログラム終了")
 ```
 
 * インポート (1-2行目): 1行目のrcipy は ROS2のPython モジュールなので必ずインポートしなければなりません、2行目はノードをつくるために必要でrclpy node モジュールから Node クラスをインポートします。この2行は常に必要です
@@ -323,22 +323,24 @@ test1_node2.py
 import rclpy  # 1. ROS2 Python モジュールのインポート
 from rclpy.node import Node  # rclpy.node モジュールから Node クラスをインポート
 
+
 class test1Node2(Node):  # test1Node2クラス
     def __init__(self):  # コンストラクタ
-        print('ノードの生成')
-        super().__init__('test1_node2')  # 基底クラスコンストラクタのよび出し
+        print("ノードの生成")
+        super().__init__("test1_node2")  # 基底クラスコンストラクタのよび出し
         self.timer = self.create_timer(1.0, self.timer_callback)  # タイマーの生成
 
     def timer_callback(self):  # タイマーのコールバック関数
-        self.get_logger().info('アルタイル参上！？')
+        self.get_logger().info("アルタイル参上！？")
+
 
 def main():  # main 関数
-    print('プログラム開始')
-    rclpy.init()               # 2. 初期化
-    node = test1Node2()        # 3. ノードの生成
-    rclpy.spin(node)           # 4. ノードの処理．コールバック関数を繰り返しよび出す．
-    rclpy.shutdown()           # 5. 終了処理
-    print('プログラム終了')
+    print("プログラム開始")
+    rclpy.init()  # 2. 初期化
+    node = test1Node2()  # 3. ノードの生成
+    rclpy.spin(node)  # 4. ノードの処理．コールバック関数を繰り返しよび出す．
+    rclpy.shutdown()  # 5. 終了処理
+    print("プログラム終了")
 ```
 
 * タイマの生成(8行目):タイマを使うためには，`create_timer(timer_period,callback)`を使う．１番目の引数は繰り返し間隔[s],２番目はコールバック
@@ -362,17 +364,17 @@ Ctrl+Cで強制的にプログラムを終了させてください．
 ## 例外処理
 ``` python
 def main():  # main 関数
-    print('プログラム開始')
-    rclpy.init()                # 2. 初期化
-    node = test1Node3()         # 3. ノードの生成
-    try:                        # 例外処理．美しく終わるため．       
-        rclpy.spin(node)        # 4. ノードの処理．コールバック関数を繰り返しよび出す．
+    print("プログラム開始")
+    rclpy.init()  # 2. 初期化
+    node = test1Node3()  # 3. ノードの生成
+    try:  # 例外処理．美しく終わるため．
+        rclpy.spin(node)  # 4. ノードの処理．コールバック関数を繰り返しよび出す．
     except KeyboardInterrupt:
-        print('Ctrl+Cが押されました')
-    rclpy.shutdown()             # 5. 終了処理
-    print('プログラム終了')
+        print("Ctrl+Cが押されました")
+    rclpy.shutdown()  # 5. 終了処理
+    print("プログラム終了")
 ```
 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

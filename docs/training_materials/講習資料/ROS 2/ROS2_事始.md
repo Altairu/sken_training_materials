@@ -101,4 +101,4 @@ ros2 run demo_nodes_cpp listener
 初めてUbuntu触ったときは色々戸惑ったけど慣れればいける。気がする…
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

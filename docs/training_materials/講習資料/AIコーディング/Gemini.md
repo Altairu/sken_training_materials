@@ -282,4 +282,4 @@ Pythonコードを見ると、受信だけでなく **ID: 0x150** で現在位�
 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

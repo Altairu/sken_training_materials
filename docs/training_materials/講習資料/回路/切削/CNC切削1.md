@@ -289,4 +289,4 @@ AltairCAMを使用することで、KiCadで設計したプリント基板をCNC
 - [KiCad公式サイト](https://www.kicad.org/)
 
 ??? note 著者情報
-    著者: Shion Noguchi
+    著者: Altair

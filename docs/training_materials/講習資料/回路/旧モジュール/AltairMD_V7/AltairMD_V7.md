@@ -102,4 +102,4 @@ Hが入力されるとハイサイド、Lが入力されるとローサイドが
 | H   | H   | H   | H   | H   | H   | L    | L    | 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

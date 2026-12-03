@@ -80,4 +80,4 @@ Geminiを含む最新のモデルは日本語の指示を非常に正確に理�
 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

@@ -41,7 +41,6 @@ for fruit in fruits:
 りんご
 バナナ
 オレンジ
-   
 ```
 
 
@@ -59,7 +58,6 @@ for i in range(5):
 2
 3
 4
-
 ```
 
 
@@ -107,10 +105,10 @@ if True:
 def greet(name):
     print("こんにちは, " + name)
 
+
 greet("Altair")
 
 こんにちは, Altair
-
 ```
 
 
@@ -124,11 +122,11 @@ def show_info(name, age):
     print("名前:", name)
     print("年齢:", age)
 
+
 show_info(age=25, name="Bob")
 
 名前: Bob
 年齢: 25
-
 ```
 
 ## lambda式
@@ -142,7 +140,6 @@ square = lambda x: x**2
 print(square(4))
 
 16
-
 ```
 
 
@@ -177,11 +174,13 @@ for num in range(1, 11):
 ```py
 import serial
 
-ser = serial.Serial('/dev/ttyACM0', 9600,timeout=None)# "COM19"
+ser = serial.Serial("/dev/ttyACM0", 9600, timeout=None)  # "COM19"
 while True:
-    line = ser.readline() # ここで一行データを取得するがbyte型
-    stripped_str = str(line, 'ascii').strip() # byte型を文字列に変換して前後の空白改行除去
-    data = int(stripped_str) # 文字列を数値に解釈し直す
+    line = ser.readline()  # ここで一行データを取得するがbyte型
+    stripped_str = str(
+        line, "ascii"
+    ).strip()  # byte型を文字列に変換して前後の空白改行除去
+    data = int(stripped_str)  # 文字列を数値に解釈し直す
     print(data)
 ```
 ```cpp
@@ -199,4 +198,4 @@ void loop() {
 ```
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

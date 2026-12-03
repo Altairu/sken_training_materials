@@ -9,24 +9,24 @@
 ## トピック通信プログラムの作り方
 パブリッシャを使ったクラスの一般的な書き方
 ```py
-class パブリッシャのクラスの名前(Node):  
+class パブリッシャのクラスの名前(Node):
     def __init__(self):  # コンストラクタ
-        super().__init__('ノード名')
-        self.pub = self.create_publisher(メッセージ型, トピック名, 通信品質)   
+        super().__init__("ノード名")
+        self.pub = self.create_publisher(メッセージ型, トピック名, 通信品質)
         # 1.パブリッシャの生成
         # メッセージ型：トピック通信に使うメッセージの型
         # トピック名：メッセージを送るトピック
         # 通信品質：通信品質に影響を及ぼすバッファの数
-        self.timer = self.create_timer(タイマの間隔[s], コールバック)  
+        self.timer = self.create_timer(タイマの間隔[s], コールバック)
         # 2.タイマーの生成
         # 一定周期でパブリッシュする必要がなければタイマ不要
         # その他の必要な処理を書く
 
     def timer_callback(self):  # コールバック関数
-        #メッセージに値を代入するなど
-        #3.パブリッシュ
+        # メッセージに値を代入するなど
+        # 3.パブリッシュ
         self.pub.publish(メッセージ)
-        #　メッセージをパブリッシュする
+        # 　メッセージをパブリッシュする
         # その他必要な処理を書く
 ```
 
@@ -47,27 +47,27 @@ ros2 pkg create --build-type ament_python --node-name topic_publisher_node topic
 
 topic_publisher_node.py
 ```py
-import rclpy                         # ROS2のPythonモジュール
-from rclpy.node import Node          # rclpy.nodeモジュールからNodeクラスをインポート
-from std_msgs.msg import String      # std_msgs.msgモジュールからStringクラスをインポート
+import rclpy  # ROS2のPythonモジュール
+from rclpy.node import Node  # rclpy.nodeモジュールからNodeクラスをインポート
+from std_msgs.msg import String  # std_msgs.msgモジュールからStringクラスをインポート
 
 
 class hazimetePublisher(Node):  # "Happy World"とパブリッシュ並びに表示するクラス
     def __init__(self):  # コンストラクタ
-        super().__init__('topic_publisher_node')
-        self.pub = self.create_publisher(String, 'topic', 10)   # パブリッシャの生成
+        super().__init__("topic_publisher_node")
+        self.pub = self.create_publisher(String, "topic", 10)  # パブリッシャの生成
         self.timer = self.create_timer(1, self.timer_callback)  # タイマーの生成
         self.i = 10
 
     def timer_callback(self):  # コールバック関数
         msg = String()
         if self.i > 0:
-            msg.data = f'アルタイル{self.i}'
+            msg.data = f"アルタイル{self.i}"
         else:
             msg.data = f"終わり"
             self.destroy_timer(self.timer)
         self.pub.publish(msg)
-        self.get_logger().info(f'パブリッシュ: {msg.data}')
+        self.get_logger().info(f"パブリッシュ: {msg.data}")
         self.i -= 1
 ```
 mein()関数は前とほとんど同じ
@@ -113,21 +113,20 @@ class サブスクライバのクラス名(Node):
 
 topic_subscriber_node.py
 ```py
-import rclpy                         # ROS2のPythonモジュール
-from rclpy.node import Node          # rclpy.nodeモジュールからNodeクラスをインポート
-from std_msgs.msg import String      # std_msgs.msgモジュールからStringクラスをインポート
+import rclpy  # ROS2のPythonモジュール
+from rclpy.node import Node  # rclpy.nodeモジュールからNodeクラスをインポート
+from std_msgs.msg import String  # std_msgs.msgモジュールからStringクラスをインポート
 
 
 # Sring型メッセージをサブスクライブして端末に表示するだけの簡単なクラス
 class hazimeteSubscriber(Node):
     def __init__(self):  # コンストラクタ
-        super().__init__('topic_subscriber_node')
+        super().__init__("topic_subscriber_node")
         # サブスクライバの生成
-        self.sub = self.create_subscription(String,
-                                            'topic', self.callback, 10)
+        self.sub = self.create_subscription(String, "topic", self.callback, 10)
 
     def callback(self, msg):  # コールバック関数
-        self.get_logger().info(f'サブスクライブ: {msg.data}')
+        self.get_logger().info(f"サブスクライブ: {msg.data}")
 ```
 
 package.xmlの編集
@@ -178,28 +177,34 @@ import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from std_msgs.msg import String, Int32
+
+
 class hszimetePubSub(Node):
     def __init__(self):
-        super().__init__('hazimete_pub_sub')
-        self.pub = self.create_publisher(String, 'hmazimete_msg', 10)
-        self.sub = self.create_subscription(Int32, 'number', self.callback, 10)
-        self.happy_actions = ({
-            1: '他の人へ親切な行動をします．',
-            2: '他の人とつながる行動をします．',
-            3: '健康になるために運動をします．',
-            4: 'マインドフルネスをします．',
-            5: '新しいことに挑戦します．',
-            6: 'ゴールを決めて，まず１歩を踏み出します．',
-            7: 'レジリエンス（回復力）をつけます．',
-            8: '物事の良い面を見ます．',
-            9: '人は皆違っていることを受け入れます．',
-            10: '皆で協力して世界を良くします．'})
+        super().__init__("hazimete_pub_sub")
+        self.pub = self.create_publisher(String, "hmazimete_msg", 10)
+        self.sub = self.create_subscription(Int32, "number", self.callback, 10)
+        self.happy_actions = {
+            1: "他の人へ親切な行動をします．",
+            2: "他の人とつながる行動をします．",
+            3: "健康になるために運動をします．",
+            4: "マインドフルネスをします．",
+            5: "新しいことに挑戦します．",
+            6: "ゴールを決めて，まず１歩を踏み出します．",
+            7: "レジリエンス（回復力）をつけます．",
+            8: "物事の良い面を見ます．",
+            9: "人は皆違っていることを受け入れます．",
+            10: "皆で協力して世界を良くします．",
+        }
+
     def callback(self, sub_msg):
         pub_msg = String()
-        self.get_logger().info(f'サブスクライブ:{sub_msg.data}')
+        self.get_logger().info(f"サブスクライブ:{sub_msg.data}")
         pub_msg.data = self.happy_actions[sub_msg.data % 10 + 1]
         self.pub.publish(pub_msg)
-        self.get_logger().info(f'パブリッシュ:{pub_msg.data}')
+        self.get_logger().info(f"パブリッシュ:{pub_msg.data}")
+
+
 def main():
     rclpy.init()
     node = hszimetePubSub()
@@ -211,7 +216,6 @@ def main():
         sys.exit(1)
     finally:
         rclpy.try_shutdown()
-
 ```
 
 * インポート(５行目):Int32,Stering型をstd_msgs.msgモジュールをインポート
@@ -246,4 +250,4 @@ rqt
 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

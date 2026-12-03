@@ -27,4 +27,4 @@
 ![alt text](image-1.png)
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

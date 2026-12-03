@@ -139,33 +139,36 @@ import uvicorn
 import os
 
 # IPアドレスとポート設定
-IP_ADDRESS = '192.168.98.216'
+IP_ADDRESS = "192.168.98.216"
 PORT = 8010
 
 # UIファイル（`R1_UI.txt`）のパス
-UI_PATH = '/home/altair/2024_A_ROS2_Roboware/src/robot_controller/R1_UI.txt'
+UI_PATH = "/home/altair/2024_A_ROS2_Roboware/src/robot_controller/R1_UI.txt"
 
 # FastAPIのインスタンスを作成
 app = FastAPI()
 
 # UIの読み込み
 if not os.path.exists(UI_PATH):
-    raise FileNotFoundError(f'File not found: {UI_PATH}')
-with open(UI_PATH, 'r') as f:
+    raise FileNotFoundError(f"File not found: {UI_PATH}")
+with open(UI_PATH, "r") as f:
     html = f.read()
+
 
 class WebSocketNode(Node):
     def __init__(self):
-        super().__init__('web_socket_node')
-        self.send_data = ''
-        self.pub = self.create_publisher(String, 'web_socket_pub', 10)
-        self.sub = self.create_subscription(Float32MultiArray, 'estimated_position', self.callback, 10)
+        super().__init__("web_socket_node")
+        self.send_data = ""
+        self.pub = self.create_publisher(String, "web_socket_pub", 10)
+        self.sub = self.create_subscription(
+            Float32MultiArray, "estimated_position", self.callback, 10
+        )
 
         @app.get("/")
         async def get():
             return HTMLResponse(html)
 
-        @app.websocket('/ws')
+        @app.websocket("/ws")
         async def websocket_endpoint(websocket: FastAPIWebSocket):
             await websocket.accept()
             try:
@@ -178,10 +181,11 @@ class WebSocketNode(Node):
                     string_send_data = ",".join(map(str, self.send_data))
                     await websocket.send_text(string_send_data)
             except Exception as e:
-                print(f'WebSocket error: {str(e)}')
+                print(f"WebSocket error: {str(e)}")
 
     def callback(self, sub_msg):
         self.send_data = sub_msg.data
+
 
 def run_ros2():
     rclpy.init()
@@ -189,8 +193,10 @@ def run_ros2():
     rclpy.spin(node)
     rclpy.shutdown()
 
+
 def run_fastapi():
     uvicorn.run(app, host=IP_ADDRESS, port=PORT)
+
 
 def main():
     ros2_thread = threading.Thread(target=run_ros2)
@@ -202,7 +208,8 @@ def main():
     ros2_thread.join()
     fastapi_thread.join()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
 ```
 
@@ -433,6 +440,7 @@ PID制御は，障害物がない移動（直線移動）や，事前に決め�
 import time
 import math
 
+
 class PIDController:
     def __init__(self, Kp, Ki, Kd, dt=0.1):
         """
@@ -461,8 +469,18 @@ class PIDController:
         self.prev_error = error
         return output
 
+
 class PositionPIDController:
-    def __init__(self, Kp_linear, Ki_linear, Kd_linear, Kp_angular, Ki_angular, Kd_angular, dt=0.1):
+    def __init__(
+        self,
+        Kp_linear,
+        Ki_linear,
+        Kd_linear,
+        Kp_angular,
+        Ki_angular,
+        Kd_angular,
+        dt=0.1,
+    ):
         """
         位置制御のためのPID制御器
         Kp_linear, Ki_linear, Kd_linear: 並進方向（X, Y）のPIDゲイン
@@ -506,6 +524,7 @@ class PositionPIDController:
 
         return Vx, Vy, omega
 
+
 # テスト用
 if __name__ == "__main__":
     # PIDゲイン設定（適宜チューニング）
@@ -517,7 +536,9 @@ if __name__ == "__main__":
     Ki_angular = 0.01
     Kd_angular = 0.2
 
-    controller = PositionPIDController(Kp_linear, Ki_linear, Kd_linear, Kp_angular, Ki_angular, Kd_angular)
+    controller = PositionPIDController(
+        Kp_linear, Ki_linear, Kd_linear, Kp_angular, Ki_angular, Kd_angular
+    )
 
     # 現在位置と目標位置
     current_position = [0, 0, 0]  # (X, Y, Theta)
@@ -585,7 +606,7 @@ WebSocket を通じて送信された指令を受け取り，ロボットの移�
 ```python
 class ControllerNode(Node):
     def __init__(self):
-        super().__init__('controller_node')
+        super().__init__("controller_node")
 ```
 `ControllerNode` クラスを ROS2 ノードとして初期化する．  
 ROS2 のノードとして機能するために `super().__init__('controller_node')` を呼び出す．  
@@ -594,18 +615,14 @@ ROS2 のノードとして機能するために `super().__init__('controller_no
 
 ```python
 self.subscription = self.create_subscription(
-    String,
-    'web_socket_pub',
-    self.listener_callback,
-    10)
+    String, "web_socket_pub", self.listener_callback, 10
+)
 
-self.publisher_ = self.create_publisher(Float32MultiArray, 'cmd_vel', 10)
+self.publisher_ = self.create_publisher(Float32MultiArray, "cmd_vel", 10)
 
 self.position_subscription = self.create_subscription(
-    Float32MultiArray,
-    'estimated_position',
-    self.update_position_callback,
-    10)
+    Float32MultiArray, "estimated_position", self.update_position_callback, 10
+)
 ```
 - `web_socket_pub` のデータを購読し，`listener_callback` 関数を実行する
 - `cmd_vel` トピックを発行し，移動制御の指令を送信する
@@ -615,18 +632,18 @@ self.position_subscription = self.create_subscription(
 
 ```python
 self.locations_normal = {
-    '1': [2160, 1100, 0],  
-    '2': [0, 1100, 0],
-    '3': [0, 0, 0],
-    '4': [3000, 1500, 0],
-    '5': [3000, 1500, 90]
+    "1": [2160, 1100, 0],
+    "2": [0, 1100, 0],
+    "3": [0, 0, 0],
+    "4": [3000, 1500, 0],
+    "5": [3000, 1500, 90],
 }
 self.locations_inverted = {
-    '1': [-1480, 1100, 0],  
-    '2': [0, 1100, 0],
-    '3': [0, 0, 0],
-    '4': [-3000, 1500, 0],
-    '5': [0, 1500, 90]
+    "1": [-1480, 1100, 0],
+    "2": [0, 1100, 0],
+    "3": [0, 0, 0],
+    "4": [-3000, 1500, 0],
+    "5": [0, 1500, 90],
 }
 ```
 モード `0`（通常モード）と `1`（X軸反転モード）で目標座標を切り替える．  
@@ -636,10 +653,12 @@ self.locations_inverted = {
 
 ```python
 def listener_callback(self, msg):
-    data = msg.data.split(',')
+    data = msg.data.split(",")
 
     if len(data) < 13:
-        self.get_logger().error(f"受信データの長さが不足しています: {len(data)}個の要素があり，最低でも13個が必要です")
+        self.get_logger().error(
+            f"受信データの長さが不足しています: {len(data)}個の要素があり，最低でも13個が必要です"
+        )
         return
 
     behavior = int(data[0])
@@ -671,9 +690,9 @@ elif mode == 1:
         else:
             self.nx = 2
             self.ny = 50
-        Vx = (rx-105) * self.nx
-        Vy = (ry-107) * self.ny
-        omega = (lx-102) / 2
+        Vx = (rx - 105) * self.nx
+        Vy = (ry - 107) * self.ny
+        omega = (lx - 102) / 2
         self.send_velocity_command(Vx, Vy, omega, mode, behavior)
     else:
         self.send_velocity_command(0, 0, 0, mode, behavior)
@@ -689,7 +708,7 @@ elif mode == 1:
 if any(buttons):
     for i, button in enumerate(buttons):
         if button == 1:
-            if color == '0':
+            if color == "0":
                 target = self.locations_normal[str(i + 1)]
             else:
                 target = self.locations_inverted[str(i + 1)]
@@ -722,8 +741,8 @@ def move_to_target(self, target, team_color, action_number):
 ### **速度制御**
 
 ```python
-current_speed = math.sqrt(self.current_position[0]**2 + self.current_position[1]**2)
-Vx = min(self.max_speed, distance) * math.sin(math.radians(direction))*-1
+current_speed = math.sqrt(self.current_position[0] ** 2 + self.current_position[1] ** 2)
+Vx = min(self.max_speed, distance) * math.sin(math.radians(direction)) * -1
 Vy = min(self.max_speed, distance) * math.cos(math.radians(direction))
 ```
 - 現在速度 `current_speed` を計算
@@ -747,7 +766,13 @@ omega = max(min(dtheta, self.max_angular_speed), -self.max_angular_speed)
 ```python
 def send_velocity_command(self, Vx, Vy, omega, team_color, action_number):
     msg = Float32MultiArray()
-    msg.data = [float(Vx), float(Vy), float(omega), float(team_color), float(action_number)]
+    msg.data = [
+        float(Vx),
+        float(Vy),
+        float(omega),
+        float(team_color),
+        float(action_number),
+    ]
     self.publisher_.publish(msg)
 ```
 - `cmd_vel` トピックに移動指令を送信
@@ -787,9 +812,10 @@ import serial
 import struct
 
 # シリアルポート設定
-ser = serial.Serial('/dev/ttyACM0', 115200, timeout=1)
+ser = serial.Serial("/dev/ttyACM0", 115200, timeout=1)
 
-HEADER = b'\xA5\xA5'
+HEADER = b"\xa5\xa5"
+
 
 def send_data_to_mcu(command_number, mode, Vx, Vy, omega):
     """MDD0にデータを送信する関数"""
@@ -797,13 +823,14 @@ def send_data_to_mcu(command_number, mode, Vx, Vy, omega):
     Vx = max(-32768, min(32767, Vx))
     Vy = max(-32768, min(32767, Vy))
     omega = max(-32768, min(32767, omega))
-    
+
     # データをパック
-    data = struct.pack('>BBhhh', command_number, mode, Vx, Vy, omega)
+    data = struct.pack(">BBhhh", command_number, mode, Vx, Vy, omega)
     packet = HEADER + data
-    
+
     # 送信
     ser.write(packet)
+
 
 # 例: 指示番号=1, モード=0, Vx=500, Vy=0, ω=10
 send_data_to_mcu(1, 0, 500, 0, 10)
@@ -813,21 +840,24 @@ send_data_to_mcu(1, 0, 500, 0, 10)
 ```python
 def receive_data_from_mcu():
     """MDD0からデータを受信する関数"""
-    buffer = b''
-    
+    buffer = b""
+
     while ser.in_waiting > 0:
         buffer += ser.read(1)
 
         if len(buffer) >= 2 and buffer[-2:] == HEADER:
             data = ser.read(8)
             if len(data) == 8:
-                action_number, mode, X, Y, theta = struct.unpack('>BBhhh', data)
-                print(f"Received: Action={action_number}, Mode={mode}, X={X}, Y={Y}, Theta={theta}")
+                action_number, mode, X, Y, theta = struct.unpack(">BBhhh", data)
+                print(
+                    f"Received: Action={action_number}, Mode={mode}, X={X}, Y={Y}, Theta={theta}"
+                )
             else:
                 print("Received data length mismatch")
-            buffer = b''
+            buffer = b""
         elif len(buffer) > 2:
             buffer = buffer[-2:]
+
 
 receive_data_from_mcu()
 ```
@@ -851,15 +881,14 @@ from std_msgs.msg import Float32MultiArray
 import serial
 import struct
 
+
 class SerialSendNode(Node):
     def __init__(self):
-        super().__init__('serial_send_node')
+        super().__init__("serial_send_node")
         self.subscription = self.create_subscription(
-            Float32MultiArray,
-            'cmd_vel',
-            self.listener_callback,
-            10)
-        self.ser = serial.Serial('/dev/ttyACM0', 115200, timeout=1)
+            Float32MultiArray, "cmd_vel", self.listener_callback, 10
+        )
+        self.ser = serial.Serial("/dev/ttyACM0", 115200, timeout=1)
 
     def listener_callback(self, msg):
         command_number = int(msg.data[4])
@@ -872,9 +901,10 @@ class SerialSendNode(Node):
         self.send_data(command_number, mode, Vx, Vy, omega)
 
     def send_data(self, command_number, mode, Vx, Vy, omega):
-        HEADER = b'\xA5\xA5'
-        data = struct.pack('>BBhhh', command_number, mode, Vx, Vy, omega)
+        HEADER = b"\xa5\xa5"
+        data = struct.pack(">BBhhh", command_number, mode, Vx, Vy, omega)
         self.ser.write(HEADER + data)
+
 
 def main(args=None):
     rclpy.init(args=args)
@@ -883,7 +913,8 @@ def main(args=None):
     node.destroy_node()
     rclpy.shutdown()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
 ```
 - `cmd_vel` トピックを購読し，マイコンへシリアル通信で送信
@@ -893,24 +924,25 @@ if __name__ == '__main__':
 ```python
 class SerialReadNode(Node):
     def __init__(self):
-        super().__init__('serial_read_node')
-        self.publisher_ = self.create_publisher(Float32MultiArray, 'robot_position', 10)
-        self.ser = serial.Serial('/dev/ttyACM0', 115200, timeout=1)
+        super().__init__("serial_read_node")
+        self.publisher_ = self.create_publisher(Float32MultiArray, "robot_position", 10)
+        self.ser = serial.Serial("/dev/ttyACM0", 115200, timeout=1)
         self.create_timer(0.05, self.read_serial_data)
 
     def read_serial_data(self):
-        buffer = b''
+        buffer = b""
         while self.ser.in_waiting > 0:
             buffer += self.ser.read(1)
 
-            if len(buffer) >= 2 and buffer[-2:] == b'\xA5\xA5':
+            if len(buffer) >= 2 and buffer[-2:] == b"\xa5\xa5":
                 data = self.ser.read(8)
                 if len(data) == 8:
-                    action_number, mode, X, Y, theta = struct.unpack('>BBhhh', data)
+                    action_number, mode, X, Y, theta = struct.unpack(">BBhhh", data)
                     msg = Float32MultiArray()
                     msg.data = [float(X), float(Y), float(theta)]
                     self.publisher_.publish(msg)
-                buffer = b''
+                buffer = b""
+
 
 def main(args=None):
     rclpy.init(args=args)
@@ -963,10 +995,13 @@ from rclpy.node import Node
 from std_msgs.msg import Float32MultiArray
 import pyrealsense2 as rs
 
+
 class RealSensePositionNode(Node):
     def __init__(self):
-        super().__init__('realsense_position_node')
-        self.publisher_ = self.create_publisher(Float32MultiArray, 'realsense_position', 10)
+        super().__init__("realsense_position_node")
+        self.publisher_ = self.create_publisher(
+            Float32MultiArray, "realsense_position", 10
+        )
 
         self.pipe = rs.pipeline()
         cfg = rs.config()
@@ -980,7 +1015,11 @@ class RealSensePositionNode(Node):
         pose = frames.get_pose_frame()
         if pose:
             data = pose.get_pose_data()
-            x, y, theta = data.translation.x * 1000, data.translation.y * 1000, data.rotation.yaw
+            x, y, theta = (
+                data.translation.x * 1000,
+                data.translation.y * 1000,
+                data.rotation.yaw,
+            )
             msg = Float32MultiArray()
             msg.data = [x, y, theta]
             self.publisher_.publish(msg)
@@ -990,6 +1029,7 @@ class RealSensePositionNode(Node):
         self.pipe.stop()
         super().destroy_node()
 
+
 def main(args=None):
     rclpy.init(args=args)
     node = RealSensePositionNode()
@@ -997,7 +1037,8 @@ def main(args=None):
     node.destroy_node()
     rclpy.shutdown()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
 ```
 ### **RealSense D435i（深度カメラを用いた障害物検出）**
@@ -1030,7 +1071,7 @@ while True:
 
     cv2.imshow("Depth Image", depth_image)
     cv2.imshow("Color Image", color_image)
-    if cv2.waitKey(1) & 0xFF == ord('q'):
+    if cv2.waitKey(1) & 0xFF == ord("q"):
         break
 
 pipeline.stop()
@@ -1046,8 +1087,12 @@ import torch
 import cv2
 
 # YOLOモデルをロード
-model = torch.hub.load('/home/altair/Roboware/ultralytics/yolov5', 'custom',
-                       path='/home/altair/Roboware/ultralytics/yolov5/yolov5s.pt', source='local')
+model = torch.hub.load(
+    "/home/altair/Roboware/ultralytics/yolov5",
+    "custom",
+    path="/home/altair/Roboware/ultralytics/yolov5/yolov5s.pt",
+    source="local",
+)
 
 # 画像を読み込み
 img = cv2.imread("test.jpg")
@@ -1110,4 +1155,4 @@ fused_x = (w_r * realsense_x + w_m * microcontroller_x) / (w_r + w_m)
 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

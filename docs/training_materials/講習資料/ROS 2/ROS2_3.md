@@ -58,21 +58,21 @@ import rclpy
 from rclpy.node import Node
 from airobot_interfaces.srv import StringCommand
 
+
 class BringmeService(Node):  # ハッピーサービスクラス
     def __init__(self):  # コンストラクタ
-        super().__init__('bringme_service')
+        super().__init__("bringme_service")
         # サービスの生成（サービス型，サービス名, コールバック関数)
-        self.service = self.create_service(
-            StringCommand, 'command',self.callback)
-        self.food = ['apple', 'banana', 'candy']   
+        self.service = self.create_service(StringCommand, "command", self.callback)
+        self.food = ["apple", "banana", "candy"]
 
     def callback(self, request, response):  # コールバック関数
         time.sleep(5)
         for item in self.food:
             if item in request.command:
-                response.answer = 'はい，これです．'
+                response.answer = "はい，これです．"
                 return response
-        response.answer = '見つけることができませんでした．'
+        response.answer = "見つけることができませんでした．"
         return response
 
 
@@ -85,7 +85,6 @@ def main():  # main関数
         print("Ctrl+CLが押されました．")
     finally:
         rclpy.shutdown()
-  
 ```
 
 ## 3. クライアントノード
@@ -111,39 +110,40 @@ from airobot_interfaces.srv import StringCommand
 
 class BringmeClient(Node):
     def __init__(self):
-        super().__init__('bringme_client_node')
-        self.client = self.create_client(StringCommand, 'command') # クライアントの生成
+        super().__init__("bringme_client_node")
+        self.client = self.create_client(StringCommand, "command")  # クライアントの生成
         # サービスが利用できるまで待機
         while not self.client.wait_for_service(timeout_sec=1.0):
-            self.get_logger().info('サービスは利用できません．待機中...')        
+            self.get_logger().info("サービスは利用できません．待機中...")
         self.request = StringCommand.Request()  # リクエストのインスタンス生成
 
     def send_request(self, order):
-        self.request.command = order  # リクエストに値の代入   
-        self.future = self.client.call_async(self.request) # サービスのリクエスト
+        self.request.command = order  # リクエストに値の代入
+        self.future = self.client.call_async(self.request)  # サービスのリクエスト
 
 
 def main(args=None):
     rclpy.init(args=args)
     node = BringmeClient()
-    order = input('何を取ってきますか：')
+    order = input("何を取ってきますか：")
     node.send_request(order)
 
     while rclpy.ok():
         rclpy.spin_once(node)
         if node.future.done():  # サービスの処理が終了したら
             try:
-                response = node.future.result()  # サービスの結果をレスポンスに代入                  
+                response = node.future.result()  # サービスの結果をレスポンスに代入
             except Exception as e:
                 node.get_logger().info(f"サービスのよび出しは失敗しました．{e}")
-            else:                
-                node.get_logger().info( # 結果の表示
-                    f"\nリクエスト:{node.request.command} -> レスポンス: {response.answer}")
-                break  
+            else:
+                node.get_logger().info(  # 結果の表示
+                    f"\nリクエスト:{node.request.command} -> レスポンス: {response.answer}"
+                )
+                break
     rclpy.shutdown()
 ```
 
 
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair

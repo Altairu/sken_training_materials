@@ -4,41 +4,23 @@
 
 ## 必要な環境構築
 
-1. **Python のインストール**  
-   Python 3.8 以上が必要です。以下のコマンドでインストールを確認してください。
-   ```bash
-   python3 --version
-   ```
+* Python のインストール
+  Python 3.10 以上が必要です。以下のコマンドでインストールを確認してください。
+  ```bash
+  python3 --version
+  ```
 
-2. **`pip` のインストール**  
-   Python パッケージマネージャー `pip` をインストールします。
-   ```bash
-   sudo apt update
-   sudo apt install python3-pip
-   ```
+* Zensical のインストール
+  ```bash
+  pip install zensical
+  ```
+  uv を利用している場合はインストール不要で `uvx zensical serve` を実行できます。
 
-3. **`mkdocs` とテーマのインストール**  
-   MkDocs と Material for MkDocs をインストールします。
-   ```bash
-   pip install mkdocs
-   pip install mkdocs-material
-   ```
-
-4. **必要なパッケージのバージョン確認**  
-   以下のバージョンがインストールされていることを確認してください。
-   ```
-   python                       3.9.5
-   mkdocs                       1.4.2
-   mkdocs-material              8.5.11
-   mkdocs-material-extentions   1.1.1
-   pymdown-extensions           9.9
-   ```
-
-5. **ローカルサーバーの起動**  
-   以下のコマンドでローカルサーバーを起動し、サイトを確認できます。
-   ```bash
-   mkdocs serve
-   ```
+* ローカルサーバーの起動
+  以下のコマンドでローカルサーバーを起動し、サイトを確認できます。
+  ```bash
+  zensical serve
+  ```
 
 ## 資料追加方法
 
@@ -50,10 +32,10 @@
    資料の末尾に以下の形式で著者情報を記載してください。
    ```markdown
    ??? Note
-       著者:Shion Noguchi
+       著者:Altair
    ```
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair
 
 
 以下のようにすることもできる
@@ -86,22 +68,19 @@
      - 新しい資料: training_materials/講習資料/新しい資料.md
    ```
 
-2. **ローカルで確認する**  
-   以下のコマンドでローカルサーバーを起動し、変更を確認してください。
-   ```bash
-   mkdocs serve
-   ```
+* ローカルで確認する
+  以下のコマンドでローカルサーバーを起動し、変更を確認してください。
+  ```bash
+  zensical serve
+  ```
 
-3. **変更をコミットしてデプロイする**  
-   変更を Git にコミットし、以下のコマンドでデプロイします。
-   ```bash
-   git add .
-   git commit -m "新しい資料を追加"
-
-   mkdocs gh-deploy　#ubuntuの場合はこちら
-
-   & "$env:USERPROFILE\AppData\Roaming\Python\Python311\Scripts\mkdocs.exe" gh-deploy #winの場合はこちら
-   ```
+* 変更をコミットしてプッシュする
+  変更を Git にコミットして GitHub にプッシュすると、GitHub Actions により自動でビルドとデプロイが行われます。
+  ```bash
+  git add .
+  git commit -m "新しい資料を追加"
+  git push origin main
+  ```
 
 ## 運営に関する決まり事
 
@@ -123,4 +102,4 @@
 運営に関する質問や提案がある場合は、[こちら](https://x.com/Flying___eagle) の DM までご連絡ください。
 
 ??? Note
-    著者:Shion Noguchi
+    著者:Altair
