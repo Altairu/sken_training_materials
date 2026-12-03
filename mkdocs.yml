@@ -20,7 +20,6 @@ nav:
       - ベアリング講習: training_materials/機械班/ベアリング講習/bearing.md    
       - RoboMasterモーター: training_materials/機械班/RoboMasterモーター/RoboMasterモーター.md
   - 電気班:
-    - 電気班README: training_materials/講習資料/電気班README/電気班README.md
     - Altairモジュール:
         - モジュール事始め: training_materials/講習資料/モジュール/モジュール事始め.md
         - システム全体概要: training_materials/講習資料/モジュール/01_システム全体概要.md
@@ -151,6 +150,7 @@ theme:
   logo: images/sken.jpeg
   favicon: images/sken.jpeg
   features:
+    - navigation.tabs
     - navigation.instant
     - navigation.instant.progress
     - navigation.path
