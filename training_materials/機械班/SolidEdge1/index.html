@@ -1,10 +1,14 @@
 
+
+
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="ja" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
       
       
       
@@ -19,7 +23,7 @@
       
       
       <link rel="icon" href="../../../images/sken.jpeg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="zensical-0.1.5">
     
     
       
@@ -27,10 +31,16 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -44,12 +54,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+JP:300,300i,400,400i,700,700i%7CInconsolata:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Noto Sans JP";--md-code-font:"Inconsolata"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+JP:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Noto Sans JP";--md-code-font:"JetBrains Mono"}</style>
       
     
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -70,14 +80,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#solid-edge" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        コンテンツにスキップ
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -89,15 +96,16 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
     <a href="../../.." title="Sken 技術資料" class="md-header__button md-logo" aria-label="Sken 技術資料" data-md-component="logo">
       
-  <img src="../../../images/sken.jpeg" alt="logo">
+  <img src="../../../images/sken.jpeg" alt="Sken 技術資料">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">ナビゲーション</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -122,7 +130,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -132,7 +140,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -151,55 +159,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">検索</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
+  <button type="button" class="md-search__button">
+    検索
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
-        <a href="https://github.com/Altairu/sken_training_materials" title="Go to repository" class="md-source" data-md-component="source">
+    <div class="md-header__source">
+      
+        <a href="https://github.com/Altairu/sken_training_materials" title="リポジトリへ" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     Altairu/sken_training_materials
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -223,21 +205,21 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Sken 技術資料" class="md-nav__button md-logo" aria-label="Sken 技術資料" data-md-component="logo">
       
-  <img src="../../../images/sken.jpeg" alt="logo">
+  <img src="../../../images/sken.jpeg" alt="Sken 技術資料">
 
     </a>
     Sken 技術資料
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/Altairu/sken_training_materials" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/Altairu/sken_training_materials" title="リポジトリへ" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     Altairu/sken_training_materials
@@ -261,8 +243,7 @@
   <span class="md-ellipsis">
     
   
-    ホーム画面
-  
+  ホーム画面
 
     
   </span>
@@ -283,6 +264,26 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -301,8 +302,7 @@
   <span class="md-ellipsis">
     
   
-    機械班
-  
+  機械班
 
     
   </span>
@@ -312,19 +312,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    機械班
-  
+  機械班
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
     
@@ -332,6 +332,16 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -350,8 +360,7 @@
   <span class="md-ellipsis">
     
   
-    SolidEdge
-  
+  SolidEdge
 
     
   </span>
@@ -361,19 +370,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    SolidEdge
-  
+  SolidEdge
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
     
@@ -382,7 +391,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -395,8 +404,7 @@
   <span class="md-ellipsis">
     
   
-    SolidEdgeのインストール
-  
+  SolidEdgeのインストール
 
     
   </span>
@@ -406,15 +414,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    SolidEdgeのインストール
-  
+  SolidEdgeのインストール
 
     
   </span>
@@ -425,7 +432,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
   
   
   
@@ -434,16 +442,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      目次
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#solid-edge_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         solid edge とは
-      
+      </span>
     </span>
   </a>
   
@@ -452,9 +460,9 @@
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         インストール手順
-      
+      </span>
     </span>
   </a>
   
@@ -464,9 +472,9 @@
           <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         1．インストーラのダウンロード
-      
+      </span>
     </span>
   </a>
   
@@ -475,9 +483,9 @@
           <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         2. 開く
-      
+      </span>
     </span>
   </a>
   
@@ -495,10 +503,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -511,8 +519,7 @@
   <span class="md-ellipsis">
     
   
-    SolidEdgeの基本操作
-  
+  SolidEdgeの基本操作
 
     
   </span>
@@ -523,10 +530,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -539,8 +546,7 @@
   <span class="md-ellipsis">
     
   
-    SolidEdgeでギヤ設計
-  
+  SolidEdgeでギヤ設計
 
     
   </span>
@@ -551,10 +557,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -567,8 +573,7 @@
   <span class="md-ellipsis">
     
   
-    SolidEdge2025
-  
+  SolidEdge2025
 
     
   </span>
@@ -579,23 +584,30 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -614,8 +626,7 @@
   <span class="md-ellipsis">
     
   
-    マシニングセンタ
-  
+  マシニングセンタ
 
     
   </span>
@@ -625,19 +636,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    マシニングセンタ
-  
+  マシニングセンタ
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -650,8 +661,7 @@
   <span class="md-ellipsis">
     
   
-    NVX5060
-  
+  NVX5060
 
     
   </span>
@@ -662,24 +672,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../NCVC/MC%E3%83%87%E3%83%BC%E3%82%BF%28NCVC%29%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9/" class="md-nav__link">
+      <a href="../NCVC/MC%E3%83%87%E3%83%BC%E3%82%BF(NCVC)%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    MCデータ(NCVC)の作り方
-  
+  MCデータ(NCVC)の作り方
 
     
   </span>
@@ -690,18 +699,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -714,8 +724,7 @@
   <span class="md-ellipsis">
     
   
-    伝達講習
-  
+  伝達講習
 
     
   </span>
@@ -726,10 +735,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -742,8 +751,7 @@
   <span class="md-ellipsis">
     
   
-    軸締結
-  
+  軸締結
 
     
   </span>
@@ -754,10 +762,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -770,8 +778,7 @@
   <span class="md-ellipsis">
     
   
-    歯車講習
-  
+  歯車講習
 
     
   </span>
@@ -782,10 +789,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -798,8 +805,7 @@
   <span class="md-ellipsis">
     
   
-    材料講習
-  
+  材料講習
 
     
   </span>
@@ -810,10 +816,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -826,8 +832,7 @@
   <span class="md-ellipsis">
     
   
-    リンク講習
-  
+  リンク講習
 
     
   </span>
@@ -838,10 +843,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -854,8 +859,7 @@
   <span class="md-ellipsis">
     
   
-    ベアリング講習
-  
+  ベアリング講習
 
     
   </span>
@@ -866,10 +870,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -882,8 +886,7 @@
   <span class="md-ellipsis">
     
   
-    RoboMasterモーター
-  
+  RoboMasterモーター
 
     
   </span>
@@ -894,10 +897,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -910,6 +914,30 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -928,8 +956,7 @@
   <span class="md-ellipsis">
     
   
-    電気班
-  
+  電気班
 
     
   </span>
@@ -939,19 +966,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    電気班
-  
+  電気班
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -964,8 +991,7 @@
   <span class="md-ellipsis">
     
   
-    電気班README
-  
+  電気班README
 
     
   </span>
@@ -976,15 +1002,39 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1003,8 +1053,7 @@
   <span class="md-ellipsis">
     
   
-    Altairモジュール
-  
+  Altairモジュール
 
     
   </span>
@@ -1014,19 +1063,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Altairモジュール
-  
+  Altairモジュール
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1039,8 +1088,7 @@
   <span class="md-ellipsis">
     
   
-    モジュール事始め
-  
+  モジュール事始め
 
     
   </span>
@@ -1051,10 +1099,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1067,8 +1115,7 @@
   <span class="md-ellipsis">
     
   
-    システム全体概要
-  
+  システム全体概要
 
     
   </span>
@@ -1079,10 +1126,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1095,8 +1142,7 @@
   <span class="md-ellipsis">
     
   
-    回路とハードウェア
-  
+  回路とハードウェア
 
     
   </span>
@@ -1107,10 +1153,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1123,8 +1169,7 @@
   <span class="md-ellipsis">
     
   
-    ファームウェアと通信仕様
-  
+  ファームウェアと通信仕様
 
     
   </span>
@@ -1135,10 +1180,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1151,8 +1196,7 @@
   <span class="md-ellipsis">
     
   
-    ROS2フレームワークとGUI
-  
+  ROS2フレームワークとGUI
 
     
   </span>
@@ -1163,10 +1207,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1179,8 +1223,7 @@
   <span class="md-ellipsis">
     
   
-    モジュール使い方
-  
+  モジュール使い方
 
     
   </span>
@@ -1191,10 +1234,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1207,8 +1250,7 @@
   <span class="md-ellipsis">
     
   
-    Altair_module_system_control 導入編
-  
+  Altair_module_system_control 導入編
 
     
   </span>
@@ -1219,10 +1261,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1235,8 +1277,7 @@
   <span class="md-ellipsis">
     
   
-    altair_framework使い方 導入編
-  
+  altair_framework使い方 導入編
 
     
   </span>
@@ -1247,10 +1288,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1263,8 +1304,7 @@
   <span class="md-ellipsis">
     
   
-    altair_framework使い方 実践編
-  
+  altair_framework使い方 実践編
 
     
   </span>
@@ -1275,15 +1315,31 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1302,8 +1358,7 @@
   <span class="md-ellipsis">
     
   
-    旧モジュール
-  
+  旧モジュール
 
     
   </span>
@@ -1313,19 +1368,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2_10">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2_10">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    旧モジュール
-  
+  旧モジュール
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1338,8 +1393,7 @@
   <span class="md-ellipsis">
     
   
-    AltairCANShieldV1
-  
+  AltairCANShieldV1
 
     
   </span>
@@ -1350,10 +1404,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1366,8 +1420,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMDDV2
-  
+  AltairMDDV2
 
     
   </span>
@@ -1378,10 +1431,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1394,8 +1447,7 @@
   <span class="md-ellipsis">
     
   
-    AltairServoModuleV5
-  
+  AltairServoModuleV5
 
     
   </span>
@@ -1406,10 +1458,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1422,8 +1474,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMD_V7
-  
+  AltairMD_V7
 
     
   </span>
@@ -1434,10 +1485,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1450,8 +1501,7 @@
   <span class="md-ellipsis">
     
   
-    電源モジュール
-  
+  電源モジュール
 
     
   </span>
@@ -1462,10 +1512,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1478,8 +1528,7 @@
   <span class="md-ellipsis">
     
   
-    センサモジュール
-  
+  センサモジュール
 
     
   </span>
@@ -1490,10 +1539,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1506,8 +1555,7 @@
   <span class="md-ellipsis">
     
   
-    電磁弁モジュール
-  
+  電磁弁モジュール
 
     
   </span>
@@ -1518,23 +1566,44 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1553,8 +1622,7 @@
   <span class="md-ellipsis">
     
   
-    新モジュール
-  
+  新モジュール
 
     
   </span>
@@ -1564,19 +1632,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2_11">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2_11">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    新モジュール
-  
+  新モジュール
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1589,8 +1657,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMDDV3
-  
+  AltairMDDV3
 
     
   </span>
@@ -1601,10 +1668,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1617,8 +1684,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMDDV3.1
-  
+  AltairMDDV3.1
 
     
   </span>
@@ -1629,10 +1695,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1645,8 +1711,7 @@
   <span class="md-ellipsis">
     
   
-    AltairServoModuleV6
-  
+  AltairServoModuleV6
 
     
   </span>
@@ -1657,10 +1722,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1673,8 +1738,7 @@
   <span class="md-ellipsis">
     
   
-    AltairServoModuleV6.1
-  
+  AltairServoModuleV6.1
 
     
   </span>
@@ -1685,10 +1749,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1701,8 +1765,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMD_V8
-  
+  AltairMD_V8
 
     
   </span>
@@ -1713,10 +1776,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1729,8 +1792,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMD_V9
-  
+  AltairMD_V9
 
     
   </span>
@@ -1741,10 +1803,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1757,8 +1819,7 @@
   <span class="md-ellipsis">
     
   
-    Altair_solenoid_valve_V1
-  
+  Altair_solenoid_valve_V1
 
     
   </span>
@@ -1769,10 +1830,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1785,8 +1846,7 @@
   <span class="md-ellipsis">
     
   
-    Altair_solenoid_valve_V1.1
-  
+  Altair_solenoid_valve_V1.1
 
     
   </span>
@@ -1797,10 +1857,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1813,8 +1873,7 @@
   <span class="md-ellipsis">
     
   
-    Altair_PowerCircuit_V2
-  
+  Altair_PowerCircuit_V2
 
     
   </span>
@@ -1825,31 +1884,49 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1868,8 +1945,7 @@
   <span class="md-ellipsis">
     
   
-    ROS 2
-  
+  ROS 2
 
     
   </span>
@@ -1879,19 +1955,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    ROS 2
-  
+  ROS 2
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1904,8 +1980,7 @@
   <span class="md-ellipsis">
     
   
-    ROS2環境構築
-  
+  ROS2環境構築
 
     
   </span>
@@ -1916,10 +1991,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1932,8 +2007,7 @@
   <span class="md-ellipsis">
     
   
-    altair_framework使い方 導入編
-  
+  altair_framework使い方 導入編
 
     
   </span>
@@ -1944,10 +2018,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1960,8 +2034,7 @@
   <span class="md-ellipsis">
     
   
-    altair_framework使い方 実践編
-  
+  altair_framework使い方 実践編
 
     
   </span>
@@ -1972,10 +2045,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1988,8 +2061,7 @@
   <span class="md-ellipsis">
     
   
-    ROS2講習1
-  
+  ROS2講習1
 
     
   </span>
@@ -2000,10 +2072,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2016,8 +2088,7 @@
   <span class="md-ellipsis">
     
   
-    ROS2講習2
-  
+  ROS2講習2
 
     
   </span>
@@ -2028,10 +2099,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2044,8 +2115,7 @@
   <span class="md-ellipsis">
     
   
-    ROS2講習3
-  
+  ROS2講習3
 
     
   </span>
@@ -2056,10 +2126,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2072,8 +2142,7 @@
   <span class="md-ellipsis">
     
   
-    ROS2ロボコン2024
-  
+  ROS2ロボコン2024
 
     
   </span>
@@ -2084,23 +2153,30 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -2119,8 +2195,7 @@
   <span class="md-ellipsis">
     
   
-    CNC加工
-  
+  CNC加工
 
     
   </span>
@@ -2130,19 +2205,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    CNC加工
-  
+  CNC加工
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2155,8 +2230,7 @@
   <span class="md-ellipsis">
     
   
-    AltairCAM:CNCによるプリント基板加工
-  
+  AltairCAM:CNCによるプリント基板加工
 
     
   </span>
@@ -2167,10 +2241,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2183,8 +2257,7 @@
   <span class="md-ellipsis">
     
   
-    NCVC:CNCによるプリント基板加工
-  
+  NCVC:CNCによるプリント基板加工
 
     
   </span>
@@ -2195,23 +2268,46 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2230,8 +2326,7 @@
   <span class="md-ellipsis">
     
   
-    回路
-  
+  回路
 
     
   </span>
@@ -2241,24 +2336,40 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    回路
-  
+  回路
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2277,8 +2388,7 @@
   <span class="md-ellipsis">
     
   
-    旧モジュール
-  
+  旧モジュール
 
     
   </span>
@@ -2288,19 +2398,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_5_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    旧モジュール
-  
+  旧モジュール
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2313,8 +2423,7 @@
   <span class="md-ellipsis">
     
   
-    AltairCANShieldV1
-  
+  AltairCANShieldV1
 
     
   </span>
@@ -2325,10 +2434,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2341,8 +2450,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMDDV2
-  
+  AltairMDDV2
 
     
   </span>
@@ -2353,10 +2461,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2369,8 +2477,7 @@
   <span class="md-ellipsis">
     
   
-    AltairServoModuleV5
-  
+  AltairServoModuleV5
 
     
   </span>
@@ -2381,10 +2488,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2397,8 +2504,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMD_V7
-  
+  AltairMD_V7
 
     
   </span>
@@ -2409,10 +2515,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2425,8 +2531,7 @@
   <span class="md-ellipsis">
     
   
-    電源モジュール
-  
+  電源モジュール
 
     
   </span>
@@ -2437,10 +2542,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2453,8 +2558,7 @@
   <span class="md-ellipsis">
     
   
-    センサモジュール
-  
+  センサモジュール
 
     
   </span>
@@ -2465,10 +2569,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2481,8 +2585,7 @@
   <span class="md-ellipsis">
     
   
-    電磁弁モジュール
-  
+  電磁弁モジュール
 
     
   </span>
@@ -2493,23 +2596,44 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2528,8 +2652,7 @@
   <span class="md-ellipsis">
     
   
-    新モジュール
-  
+  新モジュール
 
     
   </span>
@@ -2539,19 +2662,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    新モジュール
-  
+  新モジュール
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2564,8 +2687,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMDDV3
-  
+  AltairMDDV3
 
     
   </span>
@@ -2576,10 +2698,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2592,8 +2714,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMDDV3.1
-  
+  AltairMDDV3.1
 
     
   </span>
@@ -2604,10 +2725,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2620,8 +2741,7 @@
   <span class="md-ellipsis">
     
   
-    AltairServoModuleV6
-  
+  AltairServoModuleV6
 
     
   </span>
@@ -2632,10 +2752,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2648,8 +2768,7 @@
   <span class="md-ellipsis">
     
   
-    AltairServoModuleV6.1
-  
+  AltairServoModuleV6.1
 
     
   </span>
@@ -2660,10 +2779,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2676,8 +2795,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMD_V8
-  
+  AltairMD_V8
 
     
   </span>
@@ -2688,10 +2806,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2704,8 +2822,7 @@
   <span class="md-ellipsis">
     
   
-    AltairMD_V9
-  
+  AltairMD_V9
 
     
   </span>
@@ -2716,10 +2833,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2732,8 +2849,7 @@
   <span class="md-ellipsis">
     
   
-    Altair_solenoid_valve_V1
-  
+  Altair_solenoid_valve_V1
 
     
   </span>
@@ -2744,10 +2860,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2760,8 +2876,7 @@
   <span class="md-ellipsis">
     
   
-    Altair_solenoid_valve_V1.1
-  
+  Altair_solenoid_valve_V1.1
 
     
   </span>
@@ -2772,10 +2887,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2788,8 +2903,7 @@
   <span class="md-ellipsis">
     
   
-    Altair_PowerCircuit_V2
-  
+  Altair_PowerCircuit_V2
 
     
   </span>
@@ -2800,18 +2914,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2824,8 +2939,7 @@
   <span class="md-ellipsis">
     
   
-    Kicad環境構築
-  
+  Kicad環境構築
 
     
   </span>
@@ -2836,10 +2950,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2852,8 +2966,7 @@
   <span class="md-ellipsis">
     
   
-    Kicad使い方
-  
+  Kicad使い方
 
     
   </span>
@@ -2864,10 +2977,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2880,8 +2993,7 @@
   <span class="md-ellipsis">
     
   
-    AltairCAM:CNCによるプリント基板加工
-  
+  AltairCAM:CNCによるプリント基板加工
 
     
   </span>
@@ -2892,10 +3004,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2908,8 +3020,7 @@
   <span class="md-ellipsis">
     
   
-    NCVC:CNCによるプリント基板加工
-  
+  NCVC:CNCによるプリント基板加工
 
     
   </span>
@@ -2920,10 +3031,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2936,8 +3047,7 @@
   <span class="md-ellipsis">
     
   
-    回路講習1
-  
+  回路講習1
 
     
   </span>
@@ -2948,10 +3058,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2964,8 +3074,7 @@
   <span class="md-ellipsis">
     
   
-    回路講習2
-  
+  回路講習2
 
     
   </span>
@@ -2976,10 +3085,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2992,8 +3101,7 @@
   <span class="md-ellipsis">
     
   
-    回路講習3
-  
+  回路講習3
 
     
   </span>
@@ -3004,10 +3112,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3020,8 +3128,7 @@
   <span class="md-ellipsis">
     
   
-    回路講習4
-  
+  回路講習4
 
     
   </span>
@@ -3032,23 +3139,36 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -3067,8 +3187,7 @@
   <span class="md-ellipsis">
     
   
-    マイコン
-  
+  マイコン
 
     
   </span>
@@ -3078,24 +3197,34 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    マイコン
-  
+  マイコン
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -3114,8 +3243,7 @@
   <span class="md-ellipsis">
     
   
-    STM32CubeIDE
-  
+  STM32CubeIDE
 
     
   </span>
@@ -3125,19 +3253,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    STM32CubeIDE
-  
+  STM32CubeIDE
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3150,8 +3278,7 @@
   <span class="md-ellipsis">
     
   
-    環境構築
-  
+  環境構築
 
     
   </span>
@@ -3162,10 +3289,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3178,8 +3305,7 @@
   <span class="md-ellipsis">
     
   
-    ライブラリ使い方
-  
+  ライブラリ使い方
 
     
   </span>
@@ -3190,10 +3316,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3206,8 +3332,7 @@
   <span class="md-ellipsis">
     
   
-    モジュール使い方
-  
+  モジュールプログラム
 
     
   </span>
@@ -3218,10 +3343,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3234,8 +3359,7 @@
   <span class="md-ellipsis">
     
   
-    メカナム４輪
-  
+  メカナム４輪
 
     
   </span>
@@ -3246,23 +3370,32 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -3281,8 +3414,7 @@
   <span class="md-ellipsis">
     
   
-    PlatformIO
-  
+  PlatformIO
 
     
   </span>
@@ -3292,19 +3424,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    PlatformIO
-  
+  PlatformIO
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3317,8 +3449,7 @@
   <span class="md-ellipsis">
     
   
-    PlatformIO環境構築
-  
+  PlatformIO環境構築
 
     
   </span>
@@ -3329,10 +3460,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3345,8 +3476,7 @@
   <span class="md-ellipsis">
     
   
-    PlatformIO使い方
-  
+  PlatformIO使い方
 
     
   </span>
@@ -3357,10 +3487,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3373,8 +3503,7 @@
   <span class="md-ellipsis">
     
   
-    ライブラリの使い方
-  
+  ライブラリの使い方
 
     
   </span>
@@ -3385,23 +3514,34 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -3420,8 +3560,7 @@
   <span class="md-ellipsis">
     
   
-    SW4STM32
-  
+  SW4STM32
 
     
   </span>
@@ -3431,19 +3570,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    SW4STM32
-  
+  SW4STM32
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3456,8 +3595,7 @@
   <span class="md-ellipsis">
     
   
-    SystemWorkbench1
-  
+  SystemWorkbench1
 
     
   </span>
@@ -3468,10 +3606,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3484,8 +3622,7 @@
   <span class="md-ellipsis">
     
   
-    SystemWorkbench2
-  
+  SystemWorkbench2
 
     
   </span>
@@ -3496,10 +3633,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3512,8 +3649,7 @@
   <span class="md-ellipsis">
     
   
-    SystemWorkbench3
-  
+  SystemWorkbench3
 
     
   </span>
@@ -3524,10 +3660,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3540,8 +3676,7 @@
   <span class="md-ellipsis">
     
   
-    SystemWorkbench4
-  
+  SystemWorkbench4
 
     
   </span>
@@ -3552,23 +3687,30 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -3587,8 +3729,7 @@
   <span class="md-ellipsis">
     
   
-    ESP32
-  
+  ESP32
 
     
   </span>
@@ -3598,19 +3739,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    ESP32
-  
+  ESP32
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3623,8 +3764,7 @@
   <span class="md-ellipsis">
     
   
-    ESP32_1
-  
+  ESP32_1
 
     
   </span>
@@ -3635,10 +3775,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3651,8 +3791,7 @@
   <span class="md-ellipsis">
     
   
-    ESP32_2
-  
+  ESP32_2
 
     
   </span>
@@ -3663,23 +3802,30 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
     
     
     
@@ -3698,8 +3844,7 @@
   <span class="md-ellipsis">
     
   
-    CH552
-  
+  CH552
 
     
   </span>
@@ -3709,19 +3854,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    CH552
-  
+  CH552
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3734,8 +3879,7 @@
   <span class="md-ellipsis">
     
   
-    CH552_1
-  
+  CH552_1
 
     
   </span>
@@ -3746,10 +3890,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3762,8 +3906,7 @@
   <span class="md-ellipsis">
     
   
-    CH552_2
-  
+  CH552_2
 
     
   </span>
@@ -3774,31 +3917,47 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -3817,8 +3976,7 @@
   <span class="md-ellipsis">
     
   
-    python3
-  
+  python3
 
     
   </span>
@@ -3828,19 +3986,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    python3
-  
+  python3
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3853,8 +4011,7 @@
   <span class="md-ellipsis">
     
   
-    python3環境構築
-  
+  python3環境構築
 
     
   </span>
@@ -3865,10 +4022,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3881,8 +4038,7 @@
   <span class="md-ellipsis">
     
   
-    python3_1
-  
+  python3_1
 
     
   </span>
@@ -3893,10 +4049,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3909,8 +4065,7 @@
   <span class="md-ellipsis">
     
   
-    python3_2
-  
+  python3_2
 
     
   </span>
@@ -3921,10 +4076,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3937,8 +4092,7 @@
   <span class="md-ellipsis">
     
   
-    python3_3
-  
+  python3_3
 
     
   </span>
@@ -3949,10 +4103,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3965,8 +4119,7 @@
   <span class="md-ellipsis">
     
   
-    python3_4
-  
+  python3_4
 
     
   </span>
@@ -3977,10 +4130,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3993,8 +4146,7 @@
   <span class="md-ellipsis">
     
   
-    python3_5
-  
+  python3_5
 
     
   </span>
@@ -4005,18 +4157,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4029,8 +4182,7 @@
   <span class="md-ellipsis">
     
   
-    1年体験入部
-  
+  1年体験入部
 
     
   </span>
@@ -4041,10 +4193,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4057,8 +4209,7 @@
   <span class="md-ellipsis">
     
   
-    pid
-  
+  pid
 
     
   </span>
@@ -4069,10 +4220,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4085,8 +4236,7 @@
   <span class="md-ellipsis">
     
   
-    ubuntu
-  
+  ubuntu
 
     
   </span>
@@ -4097,15 +4247,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -4124,8 +4282,7 @@
   <span class="md-ellipsis">
     
   
-    講習課題
-  
+  講習課題
 
     
   </span>
@@ -4135,19 +4292,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_11">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_11">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    講習課題
-  
+  講習課題
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4160,8 +4317,7 @@
   <span class="md-ellipsis">
     
   
-    python課題
-  
+  python課題
 
     
   </span>
@@ -4172,10 +4328,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4188,8 +4344,7 @@
   <span class="md-ellipsis">
     
   
-    python課題答え
-  
+  python課題答え
 
     
   </span>
@@ -4200,10 +4355,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4216,8 +4371,7 @@
   <span class="md-ellipsis">
     
   
-    回路課題
-  
+  回路課題
 
     
   </span>
@@ -4228,18 +4382,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -4252,6 +4408,16 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -4270,8 +4436,7 @@
   <span class="md-ellipsis">
     
   
-    共通資料
-  
+  共通資料
 
     
   </span>
@@ -4281,19 +4446,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    共通資料
-  
+  共通資料
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4306,8 +4471,7 @@
   <span class="md-ellipsis">
     
   
-    wiki使い方
-  
+  wiki使い方
 
     
   </span>
@@ -4318,10 +4482,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4334,8 +4498,7 @@
   <span class="md-ellipsis">
     
   
-    マークダウン書き方
-  
+  マークダウン書き方
 
     
   </span>
@@ -4346,10 +4509,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4362,8 +4525,7 @@
   <span class="md-ellipsis">
     
   
-    ライセンス
-  
+  ライセンス
 
     
   </span>
@@ -4374,10 +4536,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4390,8 +4552,7 @@
   <span class="md-ellipsis">
     
   
-    Github
-  
+  Github
 
     
   </span>
@@ -4402,10 +4563,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -4425,8 +4587,7 @@
   <span class="md-ellipsis">
     
   
-    管理者連絡先
-  
+  管理者連絡先
 
     
   </span>
@@ -4448,10 +4609,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
   
   
   
@@ -4460,16 +4635,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      目次
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#solid-edge_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         solid edge とは
-      
+      </span>
     </span>
   </a>
   
@@ -4478,9 +4653,9 @@
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         インストール手順
-      
+      </span>
     </span>
   </a>
   
@@ -4490,9 +4665,9 @@
           <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         1．インストーラのダウンロード
-      
+      </span>
     </span>
   </a>
   
@@ -4501,9 +4676,9 @@
           <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         2. 開く
-      
+      </span>
     </span>
   </a>
   
@@ -4525,10 +4700,136 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="ナビゲーション" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    ホーム画面
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="././" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    機械班
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="././" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    SolidEdge
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -4581,13 +4882,23 @@
 
 
 
+
+
                 
               </article>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  ページトップへ戻る
+</button>
         
       </main>
       
@@ -4612,7 +4923,7 @@
     
     
     <a href="https://x.com/Flying___eagle" target="_blank" rel="noopener" title="mebiusbox2 on Twitter" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 32C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64zm297.1 84L257.3 234.6 379.4 396h-95.6L209 298.1 123.3 396H75.8l111-126.9L69.7 116h98l67.7 89.5 78.2-89.5zm-37.8 251.6L153.4 142.9h-28.3l171.8 224.7z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M64 32C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64zm297.1 84L257.3 234.6 379.4 396h-95.6L209 298.1 123.3 396H75.8l111-126.9L69.7 116h98l67.7 89.5 78.2-89.5zm-37.8 251.6L153.4 142.9h-28.3l171.8 224.7z"/></svg>
     </a>
   
     
@@ -4623,7 +4934,7 @@
       
     
     <a href="https://github.com/Altairu" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
 </div>
@@ -4633,9 +4944,12 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
       <div class="md-consent" data-md-component="consent" id="__consent" hidden>
@@ -4646,8 +4960,8 @@
 
 
 
-<h4></h4>
-<p></p>
+<h4>Cookie consent</h4>
+<p>We use cookies to recognize your repeated visits and preferences, as well as to measure the effectiveness of our documentation and whether users find what they're searching for. With your consent, you're helping us to make our documentation better.</p>
 <input class="md-toggle" type="checkbox" id="__settings" >
 <div class="md-consent__settings">
   <ul class="task-list">
@@ -4679,7 +4993,7 @@
 <div class="md-consent__controls">
   
     
-      <button class="md-button md-button--primary">Accept</button>
+      <button class="md-button md-button--primary">同意</button>
     
     
     
@@ -4687,12 +5001,12 @@
     
     
     
-      <label class="md-button" for="__settings">Manage settings</label>
+      <label class="md-button" for="__settings">サイトの設定</label>
     
   
     
     
-      <button type="reset" class="md-button md-button--primary">Reject</button>
+      <button type="reset" class="md-button md-button--primary">拒否</button>
     
     
   
@@ -4705,10 +5019,15 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.instant","navigation.instant.progress","navigation.path","navigation.top","navigation.indexes","navigation.tracking","header.autohide","toc.follow","content.code.copy","content.code.annotate","content.tabs.link","search.suggest","search.highlight"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
       
         <script src="../../../js/mathjax.js"></script>
       
