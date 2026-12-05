@@ -30,6 +30,7 @@ nav:
         - Altair_module_system_control 導入編: training_materials/講習資料/ROS 2/モジュール制御/Altair_module_system_control.md
         - altair_framework使い方 導入編: training_materials/講習資料/ROS 2/モジュール制御/altair_framework.md
         - altair_framework使い方 実践編: training_materials/講習資料/ROS 2/モジュール制御/altair_framework2.md
+        - Docker で Altair Framework: training_materials/講習資料/モジュール/Docker/Docker.md
         - 旧モジュール: 
           - AltairCANShieldV1: training_materials/講習資料/回路/旧モジュール/ALTAIR_CAN_SHIELD _V1/ALTAIR_CAN_SHIELD _V1.md
           - AltairMDDV2: training_materials/講習資料/回路/旧モジュール/ALTAIR_MDD_V2/ALTAIR_MDD_V2.md
