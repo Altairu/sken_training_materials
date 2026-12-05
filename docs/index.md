@@ -41,6 +41,7 @@
     * [回路とハードウェア](training_materials/講習資料/モジュール/02_回路とハードウェア.md)
     * [ファームウェアと通信仕様](training_materials/講習資料/モジュール/03_ファームウェアと通信仕様.md)
     * [ROS2フレームワークとGUI](training_materials/講習資料/モジュール/04_ROS2フレームワークとGUI.md)
+    * [Docker で Altair Framework](training_materials/講習資料/モジュール/Docker/Docker.md)
     * [モジュール使い方 / CubeIDE編](training_materials/講習資料/STM32CubeIDE/4/モジュール使い方.md)
     * [Altair_module_system_control 導入編](training_materials/講習資料/ROS%202/モジュール制御/Altair_module_system_control.md)
     * [altair_framework使い方 導入編](training_materials/講習資料/ROS%202/モジュール制御/altair_framework.md)
@@ -50,8 +51,12 @@
     * [AltairMD V8](training_materials/講習資料/回路/新モジュール/AltairMD_V8/AltairMD_V8.md): モータドライバモジュール V8
     * [AltairMD V9](training_materials/講習資料/回路/新モジュール/AltairMD_V9/AltairMD_V9.md): モータドライバモジュール V9
     * [ALTAIR MDD V3](training_materials/講習資料/回路/新モジュール/ALTAIR_MDD_V3/ALTAIR_MDD_V3.md): モータドライバドライバ V3
+    * [ALTAIR MDD V3.1](training_materials/講習資料/回路/新モジュール/ALTAIR_MDD_V3.1/ALTAIR_MDD_V3.1.md): モータドライバドライバ V3.1
     * [ALTAIR SERVO MODULE V6](training_materials/講習資料/回路/新モジュール/ALTAIR_SERVO_MODULE_V6/ALTAIR_SERVO_MODULE_V6.md): サーボモジュール V6
+    * [ALTAIR SERVO MODULE V6.1](training_materials/講習資料/回路/新モジュール/ALTAIR_SERVO_MODULE_V6.1/ALTAIR_SERVO_MODULE_V6.1.md): サーボモジュール V6.1
     * [Altair Solenoid Valve V1](training_materials/講習資料/回路/新モジュール/Altair_solenoid_valve_V1/Altair_solenoid_valve_V1.md): 電磁弁モジュール V1
+    * [Altair Solenoid Valve V1.1](training_materials/講習資料/回路/新モジュール/Altair_solenoid_valve_V1.1/Altair_solenoid_valve_V1.1.md): 電磁弁モジュール V1.1
+    * [Altair PowerCircuit V2](training_materials/講習資料/回路/新モジュール/Altair_PowerCircuit_V2/Altair_PowerCircuit_V2.md): 電源回路モジュール V2
 
 * 旧モジュール
     * [AltairMD V7](training_materials/講習資料/回路/旧モジュール/AltairMD_V7/AltairMD_V7.md): モータドライバモジュール V7
@@ -65,7 +70,8 @@
 #### 回路設計講習
 * [KiCad環境構築](training_materials/講習資料/回路/環境構築.md)
 * [KiCad使い方 / 回路講習0](training_materials/講習資料/回路/回路講習0.md)
-* [CNCによるプリント基板加工](training_materials/講習資料/回路/切削/CNC切削1.md)
+* [CNCによるプリント基板加工 (AltairCAM)](training_materials/講習資料/回路/切削/CNC切削1.md)
+* [CNCによるプリント基板加工 (NCVC)](training_materials/講習資料/回路/切削/CNC切削1-1.md)
 * [回路講習1 スライド](training_materials/講習資料/回路/回路講習1スライド.md)
 * [回路講習2 スライド](training_materials/講習資料/回路/回路講習2スライド.md)
 * [回路講習3](training_materials/講習資料/回路/回路講習4.md)
