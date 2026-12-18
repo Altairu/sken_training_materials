@@ -60,6 +60,7 @@ nav:
     - CNC加工:
         - AltairCAM:CNCによるプリント基板加工: training_materials/講習資料/回路/切削/CNC切削1.md
         - NCVC:CNCによるプリント基板加工: training_materials/講習資料/回路/切削/CNC切削1-1.md
+        - CNCによるプリント基板加工: training_materials/講習資料/回路/切削/CNC切削2.md
     - 回路:
         - 旧モジュール: 
           - AltairCANShieldV1: training_materials/講習資料/回路/旧モジュール/ALTAIR_CAN_SHIELD _V1/ALTAIR_CAN_SHIELD _V1.md

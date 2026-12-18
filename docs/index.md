@@ -72,6 +72,7 @@
 * [KiCad使い方 / 回路講習0](training_materials/講習資料/回路/回路講習0.md)
 * [CNCによるプリント基板加工 (AltairCAM)](training_materials/講習資料/回路/切削/CNC切削1.md)
 * [CNCによるプリント基板加工 (NCVC)](training_materials/講習資料/回路/切削/CNC切削1-1.md)
+* [CNCによるプリント基板加工 切削編](training_materials/講習資料/回路/切削/CNC切削2.md)
 * [回路講習1 スライド](training_materials/講習資料/回路/回路講習1スライド.md)
 * [回路講習2 スライド](training_materials/講習資料/回路/回路講習2スライド.md)
 * [回路講習3](training_materials/講習資料/回路/回路講習4.md)
