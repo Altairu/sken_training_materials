@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../images/sken.jpeg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -34,7 +34,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -1341,19 +1341,30 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pc" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        書き込み
+        PC 側の制御ツール
       </span>
     </span>
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        書き込み環境の構築
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -5037,19 +5048,30 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pc" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        書き込み
+        PC 側の制御ツール
       </span>
     </span>
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        書き込み環境の構築
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -5234,41 +5256,43 @@
 
 
 <h1 id="altair-module-system">Altair Module System 全体概要</h1>
-<p>Altair Module Systemはロボット向けのアクチュエータ制御モジュール群です。
-すべてのモジュールがCANバスで通信し、ROS2を搭載したPCからUSBやEthernetを経由して一括制御を行います。
+<p>Altair Module System はロボット向けのアクチュエータ制御モジュール群です。
+すべてのモジュールが 1Mbps の CAN バスで通信し、PC から Ethernet-CAN 変換基板や USB-to-CAN アダプタを経由して一括制御を行います。
 ロボットの構成が変わってもプログラムを大幅に書き換える必要がなく、用途に応じてモジュールを追加したり減らしたりできるのが特徴です。</p>
 <h2 id="_1">システムの構成図</h2>
-<p>PC側からCANインターフェースを通して各モジュールへ指令を送ります。</p>
+<p>PC 側から Ethernet-CAN 変換基板または USB-to-CAN アダプタを通して各モジュールへ指令を送ります。</p>
 <pre class="mermaid"><code>graph LR
-    PC[ROS2 PC] --&gt;|USBtoCAN| CAN[CANインターフェース]
-    CAN --&gt;|1Mbps CANバス| MDD[MDDモジュール]
-    CAN --&gt;|1Mbps CANバス| Servo[Servoモジュール]
-    CAN --&gt;|1Mbps CANバス| Valve[Solenoid Valveモジュール]</code></pre>
-<p>各モジュールには制御用のマイクロコントローラとしてSTM32F446が搭載されています。
-通信速度は1Mbpsに統一されており高速な制御が可能です。</p>
+    PC[制御 PC] --&gt;|Ethernet 推奨| Eth[Ethernet-CAN 変換基板]
+    PC -.-&gt;|USB| Usb[USB-to-CAN アダプタ]
+    Eth --&gt;|1Mbps CAN バス| MDD[MDD モジュール]
+    Eth --&gt;|1Mbps CAN バス| Servo[Servo モジュール]
+    Eth --&gt;|1Mbps CAN バス| Valve[Solenoid Valve モジュール]
+    Usb -.-&gt;|1Mbps CAN バス| MDD</code></pre>
+<p>各モジュールには制御用のマイコンとして STM32F446 が搭載されています。
+通信速度は 1Mbps に統一されており、高速な制御が可能です。</p>
 <h2 id="_2">提供されているモジュールの種類</h2>
-<p>用途に応じて3種類のモジュールが用意されています。</p>
+<p>用途に応じて 3 種類のモジュールが用意されています。</p>
 <h3 id="mdd">MDD</h3>
 <p>モータを駆動するためのモジュールです。
-4つのモータを同時に制御でき、エンコーダからのフィードバックを利用したPID制御をモジュール単体で実行します。
-速度制御、角度制御、位置制御のモードを備えています。</p>
+4 つのモータを同時に制御でき、エンコーダからのフィードバックを利用した PID 制御をモジュール単体で実行します。
+最新のプロトコル v2 では PWM / 速度 / 角度 の 3 モードを備えています。</p>
 <h3 id="servo">Servo</h3>
 <p>サーボモータを動かすためのモジュールです。
-PCから送られてきた角度指令をもとに6つのサーボモータへPWM信号を出力します。</p>
+PC から送られてきた角度指令をもとに 6 つのサーボモータへ PWM 信号を出力します。</p>
 <h3 id="solenoid-valve">Solenoid Valve</h3>
 <p>電磁弁を制御するためのモジュールです。
-最大12個の電磁弁のオンオフをPCから切り替えることができ、空気圧シリンダなどの制御に使用します。</p>
-<h3 id="_3">書き込み</h3>
-<p>これらのモジュールの書き込み環境は以下で構築しよう</p>
+最大 12 個の電磁弁のオンオフを PC から切り替えることができ、空気圧シリンダなどの制御に使用します。</p>
+<h2 id="pc">PC 側の制御ツール</h2>
+<p>制御する環境に合わせて 2 系統のツールから選べます。</p>
 <ul>
-<li>
-<p><a href="https://altairu.github.io/sken_training_materials/training_materials/%E8%AC%9B%E7%BF%92%E8%B3%87%E6%96%99/STM32CubeIDE/1/%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89/">STM32CubeIDE環境構築</a>
-書き込み環境の構築用の記事です</p>
-</li>
-<li>
-<p><a href="https://altairu.github.io/sken_training_materials/training_materials/%E8%AC%9B%E7%BF%92%E8%B3%87%E6%96%99/STM32CubeIDE/4/%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB%E4%BD%BF%E3%81%84%E6%96%B9/">モジュールプログラム</a>
-書き込みコードについての記事です．</p>
-</li>
+<li>Altair_module_system_control は Windows 11 向けのネイティブアプリで、ROS 2 環境を入れずに Ethernet-CAN や USB-to-CAN から各モジュールを操作できます。</li>
+<li>altair_framework は ROS 2 向けの統合パッケージで、自律制御プログラムの作成や外部ノードとの連携に向いています。</li>
+</ul>
+<h2 id="_3">書き込み環境の構築</h2>
+<p>モジュールのファームウェア書き込み環境は以下のページを参照してください。</p>
+<ul>
+<li><a href="../../STM32CubeIDE/1/環境構築/">STM32CubeIDE 環境構築</a></li>
+<li><a href="../../STM32CubeIDE/4/モジュール使い方/">モジュール使い方 / CubeIDE 編</a></li>
 </ul>
 <details class="note">
 <summary>Note</summary>
@@ -5430,7 +5454,7 @@ PCから送られてきた角度指令をもとに6つのサーボモータへPW
       <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["navigation.tabs","navigation.instant","navigation.instant.progress","navigation.path","navigation.top","navigation.indexes","navigation.tracking","header.autohide","toc.follow","content.code.copy","content.code.annotate","content.tabs.link","search.suggest","search.highlight"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../../../js/mathjax.js"></script>

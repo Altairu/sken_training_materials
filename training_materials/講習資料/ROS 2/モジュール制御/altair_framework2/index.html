@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../../images/sken.jpeg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -34,7 +34,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -1478,7 +1478,51 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        初めにモジュールを登録する
+        モジュール登録とプロファイル管理
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webui-cli-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        WebUI と軽量 CLI UI での動作確認
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Python 動作プログラムの作成
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blockly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Blockly による自動制御
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ros-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        外部 ROS 2 ノード連携と独自モジュール追加
       </span>
     </span>
   </a>
@@ -4924,7 +4968,51 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        初めにモジュールを登録する
+        モジュール登録とプロファイル管理
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webui-cli-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        WebUI と軽量 CLI UI での動作確認
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Python 動作プログラムの作成
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blockly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Blockly による自動制御
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ros-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        外部 ROS 2 ノード連携と独自モジュール追加
       </span>
     </span>
   </a>
@@ -5111,9 +5199,128 @@
   
 
 
-<h1 id="altair_framework">altair_frameworkの使い方</h1>
-<p>前回はaltair_frameworkを自分の環境に持ってくるところまでやりました．ここからは本格的にロボコンのプログラミングを始めていきましょう．</p>
-<h2 id="_1">初めにモジュールを登録する</h2>
+<h1 id="altair_framework">altair_framework の使い方 実践編</h1>
+<p>導入編で altair_framework を自分の環境へ持ってきて起動できる状態になったら、ここからはモジュール設定や動作プログラムの作成に進みます。</p>
+<h2 id="_1">モジュール登録とプロファイル管理</h2>
+<p>モジュール構成と制御周期の正本は <code>altair_core/config/modules_config.json</code> です。
+初期の制御通信周期 <code>control_rate_hz</code> は 200Hz です。</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"control_rate_hz"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"modules"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MDD1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mdd"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"base_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"走行用4chモータドライバ"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"m1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nt">"i"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"d"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"diameter"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="nt">"direction"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_pwm"</span><span class="p">:</span><span class="w"> </span><span class="mi">99</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>MDD v2 では <code>base_id</code> に Node ID の <code>"1"</code> や <code>"2"</code> を指定します。</li>
+<li>Servo の初期 Base CAN ID は <code>0x100</code>、Solenoid の初期 Base CAN ID は <code>0x300</code>、RoboMaster の初期モーター ID は <code>1</code> です。</li>
+<li>Ethernet-CAN 利用時は各モジュールごとに <code>can_channel</code> を <code>can1</code> / <code>can2</code> / <code>both</code> から指定できます。</li>
+<li>WebUI の Profiles タブから、<code>profiles/</code> 内の JSON プロファイルをワンクリックで切り替えたりエクスポートやインポートができます。</li>
+</ul>
+<h2 id="webui-cli-ui">WebUI と軽量 CLI UI での動作確認</h2>
+<p>Dashboard 画面で各モジュールのモードや PID ゲインを確認し、パラメータを送信して制御を開始します。</p>
+<ul>
+<li>MDD v2 では運転中でも PID ゲインや制御モードを変更できます。</li>
+<li>チャンネル別および全軸のエンコーダリセット、PID リセット、待機停止を WebUI から実行できます。</li>
+<li>制御通信周期は 100 / 200 / 500 / 1000Hz から切り替え可能です。初期値は 200Hz です。</li>
+</ul>
+<p>軽量 CLI UI を使う場合の主なキー操作は以下の通りです。</p>
+<ul>
+<li><code>m</code> / <code>Tab</code>: スクリプト一覧とモジュール管理モードの切替</li>
+<li><code>p</code>: パラメータ送信と制御開始</li>
+<li><code>b</code>: <code>blockly_behavior.py</code> の実行</li>
+<li><code>Enter</code> / <code>r</code>: 選択したスクリプトの実行 / モジュール管理モードではパラメータ編集</li>
+<li><code>n</code> / <code>d</code>: モジュール管理モードで新規登録 / 削除</li>
+<li><code>x</code>: 実行中スクリプトの停止</li>
+<li><code>e</code> / <code>Space</code>: 非常停止</li>
+<li><code>f</code>: 通信周期切替</li>
+<li><code>a</code>: Auto Send Params 切替</li>
+<li><code>c</code>: CAN チャンネル切替</li>
+</ul>
+<h2 id="python">Python 動作プログラムの作成</h2>
+<p><code>user_behaviors/template_behavior.py</code> をコピーして <code>user_behaviors/</code> 内に新しい <code>.py</code> ファイルを作成すると、WebUI の Programs タブへ自動で表示されます。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">altair_core.base_behavior</span><span class="w"> </span><span class="kn">import</span> <span class="n">AltairBehavior</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyBehavior</span><span class="p">(</span><span class="n">AltairBehavior</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mdd</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_module</span><span class="p">(</span><span class="s2">"MDD1"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="s2">"APPROACH"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">loop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">fb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mdd</span><span class="o">.</span><span class="n">get_feedback</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">==</span> <span class="s2">"APPROACH"</span><span class="p">:</span>
+            <span class="c1"># 足回り速度を指定して前進する</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">set_chassis_velocity</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">400.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="c1"># リミットスイッチ 1 が押されるか 3 秒経過したら停止する</span>
+            <span class="k">if</span> <span class="n">fb</span><span class="o">.</span><span class="n">limit_switches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">elapsed_in_state</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="mf">3.0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">stop_chassis</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="s2">"WAIT"</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">==</span> <span class="s2">"WAIT"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">elapsed_in_state</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="mf">1.0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="s2">"DONE"</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><code>set_state</code> と <code>elapsed_in_state</code> でノンブロッキングなステートマシンを書けます。</li>
+<li><code>start_timer</code> / <code>get_timer</code> / <code>timer_elapsed</code> による名前付きタイマーも使えます。</li>
+<li>ゲームパッド入力は <code>self.gamepad</code> からボタン押下回数カウント、長押し、同時押し、トグル、カーブ付きスティック軸などを取得できます。</li>
+</ul>
+<h2 id="blockly">Blockly による自動制御</h2>
+<p>WebUI の Automation タブでは Google Blockly でブロックを組み合わせて Python コードを生成し、そのまま実行できます。</p>
+<ul>
+<li>制御周期の初期値は 200Hz です。</li>
+<li>差動二輪 / メカナム / 3 輪オムニ / 4 輪オムニの運動学制御ブロックが使えます。</li>
+<li>MDD v2 のリセットやモード変更や PID 変更ブロック、コントローラー拡張ブロック、シーケンスとタイマーのブロック、RoboMaster 制御ブロックに対応しています。</li>
+</ul>
+<h2 id="ros-2">外部 ROS 2 ノード連携と独自モジュール追加</h2>
+<p>外部の自己位置推定ノードや自律移動ノードから以下のトピックへ接続できます。</p>
+<table>
+<thead>
+<tr>
+<th>トピック名</th>
+<th>メッセージ型</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/altair/cmd_vel</code></td>
+<td><code>geometry_msgs/msg/Twist</code></td>
+<td>足回り速度指令 / 0.5 秒間途絶えると自動停止</td>
+</tr>
+<tr>
+<td><code>/altair/emergency_stop</code></td>
+<td><code>std_msgs/msg/Bool</code></td>
+<td><code>data: true</code> で全 MDD 出力を 0 に固定</td>
+</tr>
+<tr>
+<td><code>/altair/joy</code></td>
+<td><code>sensor_msgs/msg/Joy</code></td>
+<td>WebUI に接続されたゲームパッド入力</td>
+</tr>
+<tr>
+<td><code>/altair/&lt;mdd_name&gt;/feedback</code></td>
+<td><code>altair_interfaces/msg/MddFeedback</code></td>
+<td>エンコーダ角度 / 速度 / リミットスイッチ / 現在モード</td>
+</tr>
+<tr>
+<td><code>/altair/&lt;mdd_name&gt;/cmd</code></td>
+<td><code>altair_interfaces/msg/MddCommand</code></td>
+<td>指定 MDD の 4ch 目標値指令</td>
+</tr>
+</tbody>
+</table>
+<p>独自の CAN マイコン基板を追加したい場合は、<code>altair_core/altair_core/modules/</code> に <code>&lt;名前&gt;_module.py</code> を 1 ファイル追加し、<code>@register_module("&lt;type&gt;")</code> を付けたプラグインクラスを定義すると自動で認識されます。<code>module_manager.py</code> 本体を書き換える必要はありません。</p>
 <details class="note">
 <summary>Note</summary>
 <p>著者:Altair</p>
@@ -5274,7 +5481,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../../../../..","features":["navigation.tabs","navigation.instant","navigation.instant.progress","navigation.path","navigation.top","navigation.indexes","navigation.tracking","header.autohide","toc.follow","content.code.copy","content.code.annotate","content.tabs.link","search.suggest","search.highlight"],"redirect":null,"search":"../../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
     
     
-      <script src="../../../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../../../../js/mathjax.js"></script>

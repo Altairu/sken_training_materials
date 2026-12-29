@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../../images/sken.jpeg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -34,7 +34,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -1521,10 +1521,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#mdd-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MDD v2 の操作
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#robomaster" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         RoboMaster モーター制御
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robstride" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RobStride モーター制御
       </span>
     </span>
   </a>
@@ -1544,6 +1566,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        モバイル版 Android アプリ
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -5137,10 +5170,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#mdd-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MDD v2 の操作
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#robomaster" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         RoboMaster モーター制御
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robstride" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RobStride モーター制御
       </span>
     </span>
   </a>
@@ -5160,6 +5215,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        モバイル版 Android アプリ
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -5345,44 +5411,46 @@
 
 <h1 id="altair_module_system_control">Altair_module_system_control</h1>
 <p><a href="https://github.com/Altairu/Altair_module_system_control">https://github.com/Altairu/Altair_module_system_control</a></p>
-<p>Altair Module System の各モジュールを Windows 11 上の軽量ネイティブアプリケーションとして制御するための統合制御システムです。
-Node.js や npm、ROS2 環境を必要とせず、Rust と Tauri v2 によってコンパイルされた単一の実行ファイル <code>altair_module_system_control.exe</code> で最新の Ethernet-CAN 変換基板および USB-to-CAN アダプタによる 100Hz 制御や、Blockly / Python による自動制御プログラムの実行が可能です。</p>
+<p>Altair Module System の各モジュールを Windows 11 上の軽量ネイティブアプリとして制御するための統合制御システムです。
+Node.js や npm や ROS 2 環境を必要とせず、Rust と Tauri v2 でビルドされた単一の実行ファイル <code>altair_module_system_control.exe</code> で動作します。
+最新の PC 版は v3.0.5 です。Ethernet-CAN 変換基板と USB-to-CAN アダプタによる 100 / 200 / 500 / 1000Hz の可変周期制御や、Blockly と Python による自動制御プログラムの実行に対応しています。</p>
 <h2 id="_1">特徴</h2>
 <ul>
-<li>Rust と Tauri v2 によるネイティブ構成のため、npm や Node.js が不要で、Windows 11 標準の WebView2 上で高精細かつ省メモリに動作します。</li>
-<li><code>self_update</code> クレートによる GitHub Releases 連携を内蔵しており、アプリ起動時に新バージョンを自動確認し、ワンクリックで最新版の <code>.exe</code> へ自己更新できます。</li>
-<li>Ethernet-CAN 基板および USB-to-CAN の両方に対応し、GUI上でワンクリックで切り替えと接続ができます。Ethernet-CAN 利用時は、全体の送信チャンネルだけでなくモジュールごとに CAN1 / CAN2 / 両方 を個別に指定できます。</li>
-<li>MDD、サーボ、電磁弁に加えて、DJI RoboMaster モーターの M3508 P19 / M2006 P36 / GM6020 に対応しています。電流 / 電圧指令、速度 PID、位置 PID のカスケード制御、多回転角度の積算とゼロ点リセットを行えます。</li>
-<li>モジュール構成を JSON プロファイルとして保存や切り替え、インポート、エクスポートが可能です。</li>
-<li>Google Blockly を用いたビジュアルプログラミングから Python コードを自動生成し、足回り運動学ブロックやゲームパッド連動、RoboMaster モーター制御ブロックを含む動作プログラムをそのまま実行できます。</li>
+<li>Rust と Tauri v2 による構成のため、npm や Node.js が不要で Windows 11 標準の WebView2 上で動作します。</li>
+<li><code>self_update</code> による GitHub Releases 連携を内蔵しており、アプリ起動時に新バージョンを確認してワンクリックで自己更新できます。</li>
+<li>Ethernet-CAN 基板と USB-to-CAN の両方に対応し、GUI 上で切り替えと接続ができます。Ethernet-CAN 利用時は全体の送信チャンネルだけでなくモジュールごとに CAN1 / CAN2 / 両方 を個別に指定できます。</li>
+<li>MDD v2 / サーボ / 電磁弁 に加えて、DJI RoboMaster モーターの M3508 P19 / M2006 P36 / GM6020 と、RobStride モーターの RS00 から RS06 に対応しています。</li>
+<li>モジュール構成を JSON プロファイルとして保存や切り替えやインポートやエクスポートが可能です。</li>
+<li>Google Blockly から Python コードを自動生成し、足回り運動学ブロックやコントローラー拡張ブロックやシーケンスとタイマーのブロックや MDD v2 操作ブロックを含む動作プログラムをそのまま実行できます。制御周期は 100 / 200 / 500 / 1000Hz から選択でき、Blockly の初期周期は 200Hz です。</li>
+<li>PS3 や PS5 コントローラーを含むゲームパッド入力に対応しています。</li>
 </ul>
 <h2 id="_2">システム構成</h2>
 <pre class="mermaid"><code>flowchart LR
-    UI["Tauri v2 Window (WebView2)"] &lt;--&gt;|"HTTP REST / WebSocket"| Server["Rust Backend (axum + tokio)"]
+    UI["Tauri v2 Window / WebView2"] &lt;--&gt;|"HTTP REST / WebSocket"| Server["Rust Backend / axum + tokio"]
     Behavior["Python Behavior Process"] &lt;--&gt;|"WebSocket"| Server
     Server &lt;--&gt;|"self_update"| GH["GitHub Releases"]
-    Server --&gt;|"100Hz Control Loop"| MM["Rust Module Manager"]
+    Server --&gt;|"100-1000Hz Control Loop"| MM["Rust Module Manager"]
     MM &lt;--&gt;|"TCP 20B TX / 60B RX"| EthBridge["Rust Ethernet-CAN Bridge"]
     MM &lt;--&gt;|"Serial slcan"| UsbBridge["Rust USB-CAN Bridge"]
     EthBridge &lt;--&gt;|"192.168.2.123:5000"| Board["LANtoCAN Board"]
     UsbBridge &lt;--&gt;|"USB Serial"| Slcan["USB-to-CAN Adapter"]</code></pre>
 <h2 id="_3">インストール方法</h2>
-<p>初めて利用する場合は、Windows 向けのインストーラーを利用することで、必要なファイル一式とデスクトップショートカットを簡単にセットアップできます。</p>
+<p>初めて利用する場合は Windows 向けのインストーラーを使います。</p>
 <ul>
 <li>GitHub Releases の最新リリースから <code>altair_module_system_control_setup.exe</code> をダウンロードします。</li>
-<li>ダウンロードしたインストーラーを実行します。管理者権限は不要で、そのままウィザードに従って進めるだけでインストールが完了します。</li>
+<li>ダウンロードしたインストーラーを実行します。管理者権限は不要で、ウィザードに従って進めるだけでインストールが完了します。</li>
 <li>デスクトップまたはスタートメニューに作成された <code>Altair_module_system_control</code> のショートカットから起動できます。</li>
 <li>アプリの更新は起動時に自動確認され、画面上のボタンから最新バージョンへそのまま更新できます。</li>
 </ul>
 <p><img alt="alt text" src="../image-24.png" /></p>
-<p>altair_module_system_control_setup.exeを起動します</p>
+<p><code>altair_module_system_control_setup.exe</code> を起動します。</p>
 <p><img alt="alt text" src="../image-25.png" /></p>
 <p><img alt="alt text" src="../image-26.png" /></p>
 <h2 id="_4">起動とビルド方法</h2>
 <p>ビルド済みの実行ファイルを直接起動する場合は、プロジェクトルートにある実行ファイルを実行します。</p>
 <div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">altair_module_system_control</span><span class="p">.</span><span class="n">exe</span>
 </code></pre></div>
-<p>ウィンドウを開かずにバックグラウンドのWebサーバーとして起動する場合は <code>--server</code> オプションを付与します。</p>
+<p>ウィンドウを開かずにバックグラウンドの Web サーバーとして起動する場合は <code>--server</code> オプションを付けます。</p>
 <div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">altair_module_system_control</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-server</span>
 </code></pre></div>
 <p>ソースコードからリリースビルドを行う場合は以下のコマンドを実行します。</p>
@@ -5390,46 +5458,67 @@ Node.js や npm、ROS2 環境を必要とせず、Rust と Tauri v2 によって
 </code></pre></div>
 <h2 id="github-actions">GitHub Actions による自動ビルドと自動アップデート</h2>
 <ul>
-<li><code>main</code> ブランチへコードをプッシュするか、<code>v2.0.1</code> のようなタグをプッシュすると、<code>.github/workflows/release.yml</code> の GitHub Actions が自動的に起動します。</li>
-<li>GitHub Actions 上でバージョン番号の自動採番、<code>Cargo.toml</code> と <code>tauri.conf.json</code> のバージョン同期、<code>cargo build --release</code> による Windows 用 <code>.exe</code> のビルド、そして GitHub Releases への公開までがすべて自動で実行されます。</li>
-<li>アプリ起動時には <code>self_update</code> クレートが GitHub リポジトリ <code>Altairu/Altair_module_system_control</code> の Releases を自動確認します。新しいバージョンが公開されている場合は左メニュー下部に更新ボタンが表示され、クリックすると最新バイナリをダウンロードして実行ファイルを自己更新します。</li>
+<li><code>v3.0.5</code> のようなタグをプッシュするか、GitHub Actions の画面から手動実行の <code>workflow_dispatch</code> を行うと <code>.github/workflows/release.yml</code> が起動します。</li>
+<li>GitHub Actions 上で <code>Cargo.toml</code> と <code>tauri.conf.json</code> のバージョン同期、<code>cargo build --release</code> による Windows 用 <code>.exe</code> のビルド、GitHub Releases への公開までが自動で実行されます。</li>
+<li>アプリ起動時には <code>self_update</code> が GitHub リポジトリ <code>Altairu/Altair_module_system_control</code> の Releases を確認します。新しいバージョンが公開されている場合は左メニュー下部に更新ボタンが表示され、クリックすると最新バイナリをダウンロードして自己更新します。</li>
 </ul>
 <h2 id="_5">使い方</h2>
 <h3 id="ethernet-can">Ethernet-CAN 基板での接続</h3>
 <ul>
-<li>PCの有線LANアダプタに固定IPアドレスとして <code>192.168.2.100</code>、サブネットマスクとして <code>255.255.255.0</code> を設定します。</li>
+<li>PC の有線 LAN アダプタに固定 IP アドレスとして <code>192.168.2.100</code>、サブネットマスクとして <code>255.255.255.0</code> を設定します。</li>
 <li>画面左側の Connection パネルで Ethernet タブを選択します。</li>
-<li>IPアドレスに <code>192.168.2.123</code>、ポート番号に <code>5000</code> が入力されていることを確認し、Connect ボタンを押します。</li>
+<li>IP アドレスに <code>192.168.2.123</code>、ポート番号に <code>5000</code> が入力されていることを確認し、Connect ボタンを押します。</li>
 </ul>
-<p>以下は私の設定例
-<img alt="alt text" src="../image-27.png" /></p>
+<p>以下は設定例です。</p>
+<p><img alt="alt text" src="../image-27.png" /></p>
 <h3 id="usb-to-can">USB-to-CAN での接続</h3>
 <ul>
 <li>画面左側の Connection パネルで USB タブを選択します。</li>
-<li>自動探索にチェックを入れるか、COMポートを選択して Connect ボタンを押します。</li>
+<li>自動探索にチェックを入れるか、COM ポートを選択して Connect ボタンを押します。</li>
 </ul>
 <h3 id="can">モジュールの追加と CAN チャンネル設定</h3>
 <ul>
 <li>Dashboard 画面で Add Module を押すと、種別ごとに次の初期値が入力されます。</li>
-<li>MDD: 名前 <code>MDD1</code> / Base CAN ID <code>0x200</code></li>
+<li>MDD: 名前 <code>MDD1</code> / Node ID <code>1</code> / 29bit 拡張 ID <code>0x1E01xxxx</code></li>
 <li>Servo: 名前 <code>Servo1</code> / Base CAN ID <code>0x100</code></li>
 <li>Solenoid Valve: 名前 <code>SV1</code> / Base CAN ID <code>0x300</code></li>
 <li>RoboMaster: 名前 <code>RM1</code> / モーター ID <code>1</code></li>
-<li>Ethernet-CAN 接続時は、左パネルの全体 CAN チャンネル設定に加えて、各モジュール設定で <code>全体設定に従う</code> / <code>CAN1</code> / <code>CAN2</code> / <code>両方</code> を個別に選択できます。</li>
+<li>Ethernet-CAN 接続時は、左パネルの全体 CAN チャンネル設定に加えて、各モジュール設定で全体設定に従う / CAN1 / CAN2 / 両方 を個別に選択できます。</li>
+</ul>
+<h3 id="mdd-v2">MDD v2 の操作</h3>
+<ul>
+<li>制御モードは PWM / 速度 / 角度 の 3 種類から選択でき、最大 PWM も指定できます。</li>
+<li>運転中でも PID ゲインや制御モードを即時反映できます。</li>
+<li>チャンネル別および全軸のエンコーダリセット、PID リセット、同時リセット、待機停止ボタンを GUI から直接操作できます。</li>
 </ul>
 <h3 id="robomaster">RoboMaster モーター制御</h3>
 <ul>
 <li>M3508 P19 / M2006 P36 / GM6020 に対応しており、同じ送信 CAN ID に属する複数モーターの指令値は自動で 8 バイトフレームに集約されます。</li>
-<li>M3508 / M2006: モーター ID 1〜4 は <code>0x200</code>、ID 5〜8 は <code>0x1FF</code> で電流指令を送信し、<code>0x201</code>〜<code>0x208</code> で受信します。</li>
-<li>GM6020: モーター ID 1〜4 は <code>0x1FF</code>、ID 5〜7 は <code>0x2FF</code> で電圧指令を送信し、<code>0x205</code>〜<code>0x20B</code> で受信します。</li>
-<li>制御モードは <code>current</code> / <code>voltage</code> / <code>speed_pid</code> / <code>position_pid</code> の 4 種類を選択できます。PID ゲインの初期値は P のみ有効で、I と D は <code>0.0</code> です (<code>vel_kp=20.0</code>, <code>pos_kp=3.0</code>)。</li>
+<li>M3508 / M2006 はモーター ID 1 から 4 が <code>0x200</code>、ID 5 から 8 が <code>0x1FF</code> で電流指令を送信し、<code>0x201</code> から <code>0x208</code> で受信します。</li>
+<li>GM6020 はモーター ID 1 から 4 が <code>0x1FF</code>、ID 5 から 7 が <code>0x2FF</code> で電圧指令を送信し、<code>0x205</code> から <code>0x20B</code> で受信します。</li>
+<li>制御モードは <code>current</code> / <code>voltage</code> / <code>speed_pid</code> / <code>position_pid</code> の 4 種類を選択できます。PID ゲインの初期値は P のみ有効で、I と D は <code>0.0</code> です。</li>
 <li>Python や Blockly からは <code>RobomasClient</code> の <code>set_target</code> / <code>set_current</code> / <code>set_voltage</code> / <code>set_speed</code> / <code>set_position</code> / <code>reset_zero</code> / <code>stop</code> / <code>get_feedback</code> を利用できます。</li>
+</ul>
+<h3 id="robstride">RobStride モーター制御</h3>
+<ul>
+<li>RS00 から RS06 に対応しており、29bit 拡張 CAN フレームの 1Mbps で制御します。モーター ID は 1 から 127 で、<code>1</code> や <code>0x7F</code> 形式で指定できます。</li>
+<li>制御モードは <code>speed</code> / <code>position</code> / <code>current</code> / <code>mit</code> の 4 種類を選択できます。</li>
+<li>起動時はパラメータ書き込みと有効化を送信し、停止時は電流指令に 0 を送ったあと停止フレームを送信します。</li>
+<li>Python や Blockly からは <code>RobStrideClient</code> の <code>set_target</code> / <code>set_speed</code> / <code>set_position</code> / <code>set_current</code> / <code>set_mit</code> / <code>reset_zero</code> / <code>stop</code> / <code>get_feedback</code> を利用できます。</li>
 </ul>
 <h3 id="_6">モジュールの制御開始</h3>
 <ul>
 <li>Dashboard 画面で各モジュールの制御モードや PID ゲインを設定します。</li>
 <li>左パネルの Send Params &amp; Start ボタンを押すと、各モジュールへパラメータと制御モードが送信され、制御ループが開始されます。</li>
-<li>各モジュールカード上部の UI操作送信 トグルをONにすると、スライダーやボタンの操作がリアルタイムにハードウェアへ送信されます。</li>
+<li>各モジュールカード上部の UI 操作送信トグルを ON にすると、スライダーやボタンの操作がリアルタイムにハードウェアへ送信されます。</li>
+</ul>
+<h2 id="android">モバイル版 Android アプリ</h2>
+<p><code>Altair_module_system_control_mobile</code> ディレクトリに、Android 8.0 以上向けのネイティブアプリ Beta 版を収録しています。バージョンは PC 版とは別に管理されています。</p>
+<ul>
+<li>Wi-Fi ルーター経由と USB Type-C イーサネットアダプター経由での接続に対応しています。</li>
+<li>リアルタイム CAN バスモニターと任意フレーム単発送信を備えています。</li>
+<li>MDD / Servo 6ch / Solenoid 12ch の簡易テストとプリセット保存を行えます。</li>
+<li>GitHub Releases の <code>.apk</code> アセットを利用したアプリ内アップデート確認とインストールに対応しています。</li>
 </ul>
 
 
@@ -5587,7 +5676,7 @@ Node.js や npm、ROS2 環境を必要とせず、Rust と Tauri v2 によって
       <script id="__config" type="application/json">{"annotate":null,"base":"../../../../..","features":["navigation.tabs","navigation.instant","navigation.instant.progress","navigation.path","navigation.top","navigation.indexes","navigation.tracking","header.autohide","toc.follow","content.code.copy","content.code.annotate","content.tabs.link","search.suggest","search.highlight"],"redirect":null,"search":"../../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
     
     
-      <script src="../../../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../../../../js/mathjax.js"></script>

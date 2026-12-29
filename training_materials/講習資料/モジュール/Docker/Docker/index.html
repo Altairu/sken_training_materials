@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../../images/sken.jpeg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -34,7 +34,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -1502,40 +1502,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#windows-11" class="md-nav__link">
+  <a href="#docker-desktop" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Windows 11
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Windows 11">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-docker-desktop" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        1. Docker Desktop のインストール
+        Docker Desktop のインストール
       </span>
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#2-host-networking" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#host-networking" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Host networking を有効にする（初回のみ）
+        Host networking を有効にする
       </span>
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#powershell" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1543,11 +1531,6 @@
       </span>
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -4960,40 +4943,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#windows-11" class="md-nav__link">
+  <a href="#docker-desktop" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Windows 11
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Windows 11">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-docker-desktop" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        1. Docker Desktop のインストール
+        Docker Desktop のインストール
       </span>
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#2-host-networking" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#host-networking" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Host networking を有効にする（初回のみ）
+        Host networking を有効にする
       </span>
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#powershell" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5001,11 +4972,6 @@
       </span>
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -5189,54 +5155,53 @@
   
 
 
-<h1 id="docker-altair-frameworkros-2-lyrical-luth">Docker で Altair Framework（ROS 2 Lyrical Luth）を動かす手順</h1>
-<p>PC に ROS 2 を直接インストールせずに、Windows 11 / Ubuntu（22.04・26.04）のどちらでも同じ環境でビルド・起動できます。
-以下はwindows11でのやり方です．</p>
-<h2 id="windows-11">Windows 11</h2>
-<h3 id="1-docker-desktop">1. Docker Desktop のインストール</h3>
-<ol>
+<h1 id="docker-altair-framework">Docker で Altair Framework を動かす手順</h1>
+<p>PC に ROS 2 を直接インストールせずに、Windows 11 や Ubuntu のどちらでも同じ ROS 2 Lyrical Luth 環境でビルドと起動ができます。
+以下は Windows 11 での手順です。</p>
+<h2 id="docker-desktop">Docker Desktop のインストール</h2>
+<ul>
 <li><a href="https://www.docker.com/products/docker-desktop/">Docker Desktop 公式サイト</a> から Windows 版インストーラーをダウンロードして実行します。</li>
-</ol>
+</ul>
 <p><img alt="alt text" src="../image.png" /></p>
 <p><img alt="alt text" src="../image-2.png" /></p>
-<ol>
-<li>Configuration 画面はデフォルトのまま（<strong>Per-user installation (Recommended)</strong> / <strong>WSL 2</strong>）で <strong>OK</strong> を押します。</li>
-</ol>
+<ul>
+<li>Configuration 画面はデフォルトの Per-user installation と WSL 2 のまま OK を押します。</li>
+</ul>
 <p><img alt="alt text" src="../image-1.png" /></p>
-<ol>
-<li>インストール後に Docker Desktop を起動し、規約画面で <strong>Accept</strong> を押します（個人・学生・教育・非商用用途は無料）。</li>
-</ol>
+<ul>
+<li>インストール後に Docker Desktop を起動し、規約画面で Accept を押します。</li>
+</ul>
 <p><img alt="alt text" src="../image-3.png" /></p>
-<ol>
-<li>ログイン画面が出たら <strong>Continue without signing in</strong>（または <strong>Skip</strong>）で進みます。</li>
-</ol>
-<h3 id="2-host-networking">2. Host networking を有効にする（初回のみ）</h3>
-<ol>
-<li>Docker Desktop 左下のステータスが緑（<strong>Engine running</strong>）になったことを確認します。</li>
-</ol>
+<ul>
+<li>ログイン画面が出たら Continue without signing in または Skip で進みます。</li>
+</ul>
+<h2 id="host-networking">Host networking を有効にする</h2>
+<p>初回のみ必要な設定です。</p>
+<ul>
+<li>Docker Desktop 左下のステータスが緑の Engine running になったことを確認します。</li>
+</ul>
 <p><img alt="alt text" src="../image-4.png" /></p>
-<ol>
-<li>
-<p>左メニューの <strong>Settings</strong>（歯車アイコン）→ <strong>Network</strong> を開きます。</p>
-</li>
-<li>
-<p><strong>Enable host networking</strong> をオンにし、右下の <strong>Apply &amp; Restart Engine</strong> を押して再起動を待ちます。</p>
-</li>
-</ol>
+<ul>
+<li>左メニューの歯車アイコンから Settings を開き、Network を選択します。</li>
+<li>Enable host networking をオンにし、右下の Apply &amp; Restart Engine を押して再起動を待ちます。</li>
+</ul>
 <p><img alt="alt text" src="../image-5.png" /></p>
-<h3 id="powershell">PowerShell で実行するコマンド</h3>
-<div class="highlight"><pre><span></span><code><span class="c"># 1. シェルスクリプトを LF のままクローン（CRLF変換によるエラー防止）</span>
+<h2 id="powershell">PowerShell で実行するコマンド</h2>
+<div class="highlight"><pre><span></span><code><span class="c"># シェルスクリプトを LF のままクローンする</span>
 <span class="n">git</span> <span class="n">clone</span> <span class="n">-c</span> <span class="n">core</span><span class="p">.</span><span class="n">autocrlf</span><span class="p">=</span><span class="n">false</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Altairu</span><span class="p">/</span><span class="n">altair_framework</span><span class="p">.</span><span class="n">git</span>
 <span class="nb">cd </span><span class="n">altair_framework</span>
 
-<span class="c"># 2. ビルド＆仮想CANモード（--sim）で起動</span>
+<span class="c"># ビルドして仮想 CAN モードで起動する</span>
 <span class="n">docker</span> <span class="n">compose</span> <span class="n">up</span> <span class="p">-</span><span class="n">-build</span>
 </code></pre></div>
-<p>初回はイメージ取得とビルドで 2〜3 分かかります。ログに Altair Web Controller が起動しました！ と表示されたら、ブラウザで以下を開きます。
-2回目以降は <code>docker compose up</code> だけですぐ起動します。コンテナを削除して片付けたいときは <code>docker compose down</code> を実行してください。</p>
-<p>実機（Ethernet-CAN）に繋ぐ場合は、以下のようにコンテナ内のシェルに入ってから <code>--eth</code> で起動します。</p>
+<p>初回はイメージ取得とビルドで 2 から 3 分かかります。
+起動完了のログが表示されたら、ブラウザで <code>http://localhost:8000/</code> を開きます。</p>
+<p><code>docker-compose.yml</code> では <code>ROS_DOMAIN_ID</code> の既定値が <code>42</code> に設定されているため、LAN 上の既存 Humble 環境と通信が混線しません。必要に応じて環境変数 <code>ROS_DOMAIN_ID</code> で変更してください。</p>
+<p>2 回目以降は <code>docker compose up</code> だけですぐ起動します。
+コンテナを削除して片付けたいときは <code>docker compose down</code> を実行してください。</p>
+<p>実機の Ethernet-CAN 基板に繋ぐ場合は、コンテナ内のシェルに入ってから <code>--eth</code> で起動します。</p>
 <div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">compose</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="n">altair-lyrical</span> <span class="n">bash</span>
-<span class="c"># コンテナ内で:</span>
+<span class="c"># コンテナ内で実行</span>
 <span class="p">./</span><span class="n">run_standalone</span><span class="p">.</span><span class="n">sh</span> <span class="p">-</span><span class="n">-eth</span> <span class="p">-</span><span class="n">-ip</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">2</span><span class="p">.</span><span class="n">123</span> <span class="p">-</span><span class="n">-port</span> <span class="n">5000</span>
 </code></pre></div>
 
@@ -5395,7 +5360,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../../../../..","features":["navigation.tabs","navigation.instant","navigation.instant.progress","navigation.path","navigation.top","navigation.indexes","navigation.tracking","header.autohide","toc.follow","content.code.copy","content.code.annotate","content.tabs.link","search.suggest","search.highlight"],"redirect":null,"search":"../../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
     
     
-      <script src="../../../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../../../../js/mathjax.js"></script>

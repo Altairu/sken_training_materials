@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../images/sken.jpeg">
-      <meta name="generator" content="zensical-0.1.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -34,7 +34,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.eb881c21.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -1316,12 +1316,12 @@
   <a href="#mdd" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        MDDモジュール
+        MDD モジュール
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="MDDモジュール">
+    <nav class="md-nav" aria-label="MDD モジュール">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1344,12 +1344,12 @@
   <a href="#servo" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Servoモジュール
+        Servo モジュール
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Servoモジュール">
+    <nav class="md-nav" aria-label="Servo モジュール">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1372,12 +1372,12 @@
   <a href="#solenoid-valve" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Solenoid Valveモジュール
+        Solenoid Valve モジュール
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Solenoid Valveモジュール">
+    <nav class="md-nav" aria-label="Solenoid Valve モジュール">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1393,6 +1393,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#led" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        状態確認用 LED
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -4997,12 +5008,12 @@
   <a href="#mdd" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        MDDモジュール
+        MDD モジュール
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="MDDモジュール">
+    <nav class="md-nav" aria-label="MDD モジュール">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5025,12 +5036,12 @@
   <a href="#servo" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Servoモジュール
+        Servo モジュール
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Servoモジュール">
+    <nav class="md-nav" aria-label="Servo モジュール">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5053,12 +5064,12 @@
   <a href="#solenoid-valve" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Solenoid Valveモジュール
+        Solenoid Valve モジュール
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Solenoid Valveモジュール">
+    <nav class="md-nav" aria-label="Solenoid Valve モジュール">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5074,6 +5085,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#led" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        状態確認用 LED
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -5258,12 +5280,15 @@
 
 
 <h1 id="_1">回路とハードウェア仕様</h1>
-<p>各モジュールはマイコンとしてSTM32F446を搭載しています。
-目的に合わせて入出力ピンやタイマーの割り当てが最適化されています。</p>
-<h2 id="mdd">MDDモジュール</h2>
-<p>MDDモジュールのGitHubリポジトリはこちら
-- <a href="https://github.com/Altairu/Altair_MDD_V3">Altair_MDD_V3</a></p>
-<p>4つのモータを独立して制御するための回路です。
+<p>各モジュールはマイコンとして STM32F446 を搭載しています。
+目的に合わせて入出力ピンやタイマーの割り当てが決められています。
+回路図や基板データの詳細は GitHub リポジトリや wiki 内の各モジュールページも参照してください。</p>
+<h2 id="mdd">MDD モジュール</h2>
+<ul>
+<li>GitHub リポジトリ: <a href="https://github.com/Altairu/Altair_MDD_V3">Altair_MDD_V3</a></li>
+<li>wiki 解説: <a href="../../回路/新モジュール/ALTAIR_MDD_V3/ALTAIR_MDD_V3/">ALTAIR_MDD_V3</a> / <a href="../../回路/新モジュール/ALTAIR_MDD_V3.1/ALTAIR_MDD_V3.1/">ALTAIR_MDD_V3.1</a></li>
+</ul>
+<p>4 つのモータを独立して制御するための回路です。
 エンコーダの入力やリミットスイッチの入力にも対応しています。</p>
 <h3 id="_2">ピン割り当て</h3>
 <table>
@@ -5275,59 +5300,61 @@
 </thead>
 <tbody>
 <tr>
-<td>モータ1</td>
+<td>モータ 1</td>
 <td>PB14, PB15</td>
 </tr>
 <tr>
-<td>モータ2</td>
+<td>モータ 2</td>
 <td>PA8, PA9</td>
 </tr>
 <tr>
-<td>モータ3</td>
+<td>モータ 3</td>
 <td>PA6, PA7</td>
 </tr>
 <tr>
-<td>モータ4</td>
+<td>モータ 4</td>
 <td>PB8, PB9</td>
 </tr>
 <tr>
-<td>エンコーダ1</td>
+<td>エンコーダ 1</td>
 <td>PA0, PA1</td>
 </tr>
 <tr>
-<td>エンコーダ2</td>
+<td>エンコーダ 2</td>
 <td>PB6, PB7</td>
 </tr>
 <tr>
-<td>エンコーダ3</td>
+<td>エンコーダ 3</td>
 <td>PC6, PC7</td>
 </tr>
 <tr>
-<td>エンコーダ4</td>
+<td>エンコーダ 4</td>
 <td>PB3, PA15</td>
 </tr>
 <tr>
-<td>リミットスイッチ1</td>
+<td>リミットスイッチ 1</td>
 <td>PC0</td>
 </tr>
 <tr>
-<td>リミットスイッチ2</td>
+<td>リミットスイッチ 2</td>
 <td>PC1</td>
 </tr>
 <tr>
-<td>リミットスイッチ3</td>
+<td>リミットスイッチ 3</td>
 <td>PC2</td>
 </tr>
 <tr>
-<td>リミットスイッチ4</td>
+<td>リミットスイッチ 4</td>
 <td>PC3</td>
 </tr>
 </tbody>
 </table>
-<h2 id="servo">Servoモジュール</h2>
-<p>ServoモジュールのGitHubリポジトリはこちら
-- <a href="https://github.com/Altairu/ALTAIR_SERVO_MODULE_V6">ALTAIR_SERVO_MODULE_V6</a></p>
-<p>6つのサーボモータへPWM信号を出力するための回路です。</p>
+<h2 id="servo">Servo モジュール</h2>
+<ul>
+<li>GitHub リポジトリ: <a href="https://github.com/Altairu/ALTAIR_SERVO_MODULE_V6">ALTAIR_SERVO_MODULE_V6</a></li>
+<li>wiki 解説: <a href="../../回路/新モジュール/ALTAIR_SERVO_MODULE_V6/ALTAIR_SERVO_MODULE_V6/">ALTAIR_SERVO_MODULE_V6</a> / <a href="../../回路/新モジュール/ALTAIR_SERVO_MODULE_V6.1/ALTAIR_SERVO_MODULE_V6.1/">ALTAIR_SERVO_MODULE_V6.1</a></li>
+</ul>
+<p>6 つのサーボモータへ PWM 信号を出力するための回路です。</p>
 <h3 id="_3">ピン割り当て</h3>
 <table>
 <thead>
@@ -5338,36 +5365,38 @@
 </thead>
 <tbody>
 <tr>
-<td>サーボ1</td>
+<td>サーボ 1</td>
 <td>PA6</td>
 </tr>
 <tr>
-<td>サーボ2</td>
+<td>サーボ 2</td>
 <td>PA7</td>
 </tr>
 <tr>
-<td>サーボ3</td>
+<td>サーボ 3</td>
 <td>PA8</td>
 </tr>
 <tr>
-<td>サーボ4</td>
+<td>サーボ 4</td>
 <td>PA9</td>
 </tr>
 <tr>
-<td>サーボ5</td>
+<td>サーボ 5</td>
 <td>PB8</td>
 </tr>
 <tr>
-<td>サーボ6</td>
+<td>サーボ 6</td>
 <td>PB9</td>
 </tr>
 </tbody>
 </table>
-<h2 id="solenoid-valve">Solenoid Valveモジュール</h2>
-<p>Solenoid ValveモジュールのGitHubリポジトリはこちら<br />
-- <a href="https://github.com/Altairu/Altair_solenoid_valve_V1">Altair_solenoid_valve_V1</a></p>
+<h2 id="solenoid-valve">Solenoid Valve モジュール</h2>
+<ul>
+<li>GitHub リポジトリ: <a href="https://github.com/Altairu/Altair_solenoid_valve_V1">Altair_solenoid_valve_V1</a></li>
+<li>wiki 解説: <a href="../../回路/新モジュール/Altair_solenoid_valve_V1/Altair_solenoid_valve_V1/">Altair_solenoid_valve_V1</a> / <a href="../../回路/新モジュール/Altair_solenoid_valve_V1.1/Altair_solenoid_valve_V1.1/">Altair_solenoid_valve_V1.1</a></li>
+</ul>
 <p>電磁弁を駆動するための回路です。
-最大で12チャンネルの出力を備えています。</p>
+最大で 12 チャンネルの出力を備えています。</p>
 <h3 id="_4">ピン割り当て</h3>
 <table>
 <thead>
@@ -5378,56 +5407,61 @@
 </thead>
 <tbody>
 <tr>
-<td>バルブ1</td>
+<td>バルブ 1</td>
 <td>PA0</td>
 </tr>
 <tr>
-<td>バルブ2</td>
+<td>バルブ 2</td>
 <td>PA1</td>
 </tr>
 <tr>
-<td>バルブ3</td>
+<td>バルブ 3</td>
 <td>PA6</td>
 </tr>
 <tr>
-<td>バルブ4</td>
+<td>バルブ 4</td>
 <td>PA7</td>
 </tr>
 <tr>
-<td>バルブ5</td>
+<td>バルブ 5</td>
 <td>PA8</td>
 </tr>
 <tr>
-<td>バルブ6</td>
+<td>バルブ 6</td>
 <td>PA9</td>
 </tr>
 <tr>
-<td>バルブ7</td>
+<td>バルブ 7</td>
 <td>PA15</td>
 </tr>
 <tr>
-<td>バルブ8</td>
+<td>バルブ 8</td>
 <td>PB3</td>
 </tr>
 <tr>
-<td>バルブ9</td>
+<td>バルブ 9</td>
 <td>PB6</td>
 </tr>
 <tr>
-<td>バルブ10</td>
+<td>バルブ 10</td>
 <td>PB7</td>
 </tr>
 <tr>
-<td>バルブ11</td>
+<td>バルブ 11</td>
 <td>PB8</td>
 </tr>
 <tr>
-<td>バルブ12</td>
+<td>バルブ 12</td>
 <td>PB9</td>
 </tr>
 </tbody>
 </table>
-<p>状態確認用のLEDが全モジュール共通でPA5に接続されており、通信状態の確認に利用できます。</p>
+<h2 id="led">状態確認用 LED</h2>
+<p>状態確認用の LED が全モジュール共通で PA5 に接続されています。</p>
+<ul>
+<li>MDD では CAN 接続の待機中に 0.5 秒周期で点滅し、制御実行中は常時点灯します。CAN 未接続時は消灯します。</li>
+<li>Servo と Solenoid Valve では CAN 受信時に点灯し、200ms 以上無受信の状態が続くと消灯します。</li>
+</ul>
 <details class="note">
 <summary>Note</summary>
 <p>著者:Altair</p>
@@ -5588,7 +5622,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["navigation.tabs","navigation.instant","navigation.instant.progress","navigation.path","navigation.top","navigation.indexes","navigation.tracking","header.autohide","toc.follow","content.code.copy","content.code.annotate","content.tabs.link","search.suggest","search.highlight"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
       
       
         <script src="../../../../js/mathjax.js"></script>
