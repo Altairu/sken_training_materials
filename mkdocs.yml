@@ -51,6 +51,7 @@ nav:
           - Altair_PowerCircuit_V2: training_materials/講習資料/回路/新モジュール/Altair_PowerCircuit_V2/Altair_PowerCircuit_V2.md
     - ROS 2:
         - ROS2環境構築: training_materials/講習資料/ROS 2/ROS2_事始.md
+        - ROS2環境構築 (レガシー Humble): training_materials/講習資料/ROS 2/ROS2_事始_humble.md
         - altair_framework使い方 導入編: training_materials/講習資料/ROS 2/モジュール制御/altair_framework.md
         - altair_framework使い方 実践編: training_materials/講習資料/ROS 2/モジュール制御/altair_framework2.md
         - ROS2講習1: training_materials/講習資料/ROS 2/ROS2_1.md

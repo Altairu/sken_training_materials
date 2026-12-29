@@ -80,6 +80,7 @@
 
 #### ROS 2
 * [ROS 2 事始め / 環境構築](training_materials/講習資料/ROS%202/ROS2_事始.md)  
+  * [レガシー版 / Ubuntu 22.04 LTS + ROS 2 Humble](training_materials/講習資料/ROS%202/ROS2_事始_humble.md)
   ROS2 の環境構築や基礎からロボコン向けの実践資料まで
     * [ROS 2 講習1](training_materials/講習資料/ROS%202/ROS2_1.md) / [スライド](training_materials/講習資料/ROS%202/ROS2_1スライド.md)
     * [ROS 2 講習2](training_materials/講習資料/ROS%202/ROS2_2.md) / [スライド](training_materials/講習資料/ROS%202/ROS2_2スライド.md)

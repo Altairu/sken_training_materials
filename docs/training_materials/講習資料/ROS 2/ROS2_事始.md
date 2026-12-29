@@ -1,104 +1,98 @@
-# Ubuntu 22.04 LTSでのROS2 Humble Hawksbillのインストール手順
-Ubuntu 22.04 LTS（Jammy Jellyfish）にROS2 Humble 機会があったのでメモしてたのを記事にしました。
-一応説明すると、ROS2（Robot Operating System 2）は、ロボット開発のためのオープンソースフレームワーク
+# Ubuntu 26.04 LTS での ROS 2 Lyrical Luth インストール手順
 
-以下を持ってきました
+Ubuntu 26.04 LTS に ROS 2 Lyrical Luth をインストールする手順です。
 
-[Ubuntu 22.04 LTSでのROS2 Humble Hawksbillのインストール手順](https://qiita.com/_Altair_/items/4b2fdae96dd8a94f55a4)
+Ubuntu 22.04 LTS と ROS 2 Humble を使いたい場合はレガシー版の [Ubuntu 22.04 LTS での ROS 2 Humble インストール手順](./ROS2_事始_humble.md) を参照してください。
+PC に ROS 2 を直接インストールせずに試したい場合は [Docker で Altair Framework](../モジュール/Docker/Docker.md) を参照してください。
 
 ## 前提条件
 
-まず、以下の前提条件を確認しといてや：
-
-- Ubuntu 22.04 LTSがインストールされていること
-- 管理者権限（sudo）があること
+* Ubuntu 26.04 LTS がインストールされていること
+* 管理者権限の sudo が使えること
 
 ## インストール手順
 
-### 1. パッケージの更新
+### パッケージの更新
 
-まずは、システムのパッケージを最新の状態に更新に。
+最初にシステムのパッケージを最新の状態へ更新します。
 
 ```bash
-sudo apt update
-sudo apt upgrade
+sudo apt update && sudo apt upgrade -y
 ```
 
-### 2. ソースリストの追加
+### ロケールの設定
 
-ROS2のパッケージをダウンロードするために、ソースリストを追加する必要がある。
-
-```bash
-sudo apt install software-properties-common
-sudo add-apt-repository universe
-sudo apt update
-```
-
-### 3. ロケールの設定
-
-ロケール（言語と地域設定）を適切に設定しとく。
+UTF-8 を扱えるようにロケールを設定します。
 
 ```bash
-sudo apt install locales
+sudo apt update && sudo apt install -y locales
 sudo locale-gen en_US en_US.UTF-8
 sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
 export LANG=en_US.UTF-8
 ```
 
-### 4. aptリポジトリの追加
+### Universe リポジトリの有効化
 
-ROS2のaptリポジトリを追加する。
+Ubuntu の universe リポジトリを有効にします。
 
 ```bash
-sudo apt install curl gnupg lsb-release
-sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
-sudo sh -c 'echo "deb [arch=amd64,arm64,armhf] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2-latest.list'
 sudo apt update
+sudo apt install -y software-properties-common curl
+sudo add-apt-repository -y universe
 ```
 
-### 5. ROS2 Humbleのインストール
+### ROS 2 apt リポジトリの追加
 
-ROS2 Humble Hawksbillをインストール。
+公式の `ros2-apt-source` パッケージを取得して導入します。署名鍵とリポジトリ設定が自動で追加されます。
 
 ```bash
-sudo apt install ros-humble-desktop
+export ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F'"' '{print $4}')
+curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
+sudo dpkg -i /tmp/ros2-apt-source.deb
 ```
 
-### 6. 環境変数の設定
+### ROS 2 Lyrical Luth と開発ツールのインストール
 
-ROS2の環境変数を設定するために、`.bashrc`に追記。
+リポジトリ情報を更新し、ROS 2 Lyrical Luth と `ros-dev-tools` をインストールします。`ros-dev-tools` には `colcon` や `rosdep` が含まれています。
+
+RViz2 やデモノードも含める場合は `ros-lyrical-desktop` を選びます。
 
 ```bash
-echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y ros-lyrical-desktop ros-dev-tools
+```
+
+GUI が不要なロボット搭載 PC には `ros-lyrical-ros-base` でも構いません。
+
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y ros-lyrical-ros-base ros-dev-tools
+```
+
+### 環境変数の設定
+
+新しいターミナルを開くたびに ROS 2 が使えるよう、`~/.bashrc` へ追記して読み込みます。
+
+```bash
+echo "source /opt/ros/lyrical/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### 7. colconのインストール
+### 動作確認
 
-ビルドツールであるcolconをインストールする。
-
-```bash
-sudo apt install python3-colcon-common-extensions
-```
-
-### 8. 動作確認
-
-最後に、ROS2が正しくインストールされているか確認するために、デモノードを実行
+デモノードを実行して通信できるか確認します。
 
 ```bash
 ros2 run demo_nodes_cpp talker
 ```
 
-別のターミナルを開いて、リスナーを実行
+別のターミナルを開いてリスナーを実行します。
 
 ```bash
 ros2 run demo_nodes_cpp listener
 ```
 
-### おわりに
-
-これで、Ubuntu 22.04 LTSにROS2 Humble Hawksbillのインストールが完了したはず。
-初めてUbuntu触ったときは色々戸惑ったけど慣れればいける。気がする…
+送信したメッセージがリスナー側へ表示されれば完了です。
 
 ??? Note
     著者:Altair
