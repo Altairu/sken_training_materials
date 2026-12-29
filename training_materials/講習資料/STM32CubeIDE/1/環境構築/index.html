@@ -3599,6 +3599,17 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
+        コマンドによる書き込み
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
         参考資料
       </span>
     </span>
@@ -5055,6 +5066,17 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
+        コマンドによる書き込み
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
         参考資料
       </span>
     </span>
@@ -5565,7 +5587,24 @@
 </li>
 </ol>
 <p>一度書き込むと次からはマイコンに電源が入ると勝手に実行されます（PCから実行とデバックを使わなくても）</p>
-<h3 id="_3">参考資料</h3>
+<h3 id="_3">コマンドによる書き込み</h3>
+<p>デバッグ実行を使わずに、STM32CubeCLT に含まれる <code>STM32_Programmer_CLI</code> を使ってターミナルから直接書き込むこともできます。</p>
+<div class="highlight"><pre><span></span><code><span class="n">STM32_Programmer_CLI</span> <span class="n">-c</span> <span class="n">port</span><span class="p">=</span><span class="n">SWD</span> <span class="n">-w</span> <span class="n">build</span><span class="p">/</span><span class="n">Debug</span><span class="p">/&lt;</span><span class="n">プロジェクト名</span><span class="p">&gt;.</span><span class="n">elf</span> <span class="n">-v</span> <span class="n">-rst</span>
+</code></pre></div>
+<p>主なオプションの意味は以下の通りです。</p>
+<ul>
+<li><code>-c port=SWD</code>: ST-Link の SWD 経由で接続します</li>
+<li><code>-w &lt;ファイル&gt;</code>: 書き込む <code>.elf</code> ファイルを指定します</li>
+<li><code>-v</code>: 書き込み後にベリファイを行います</li>
+<li><code>-rst</code>: 書き込み後にマイコンをリセットしてすぐ実行を開始します</li>
+</ul>
+<p>ビルドから書き込みまでをコマンドで行う場合の例です。</p>
+<div class="highlight"><pre><span></span><code><span class="n">cmake</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">Debug</span>
+<span class="n">cmake</span> <span class="p">-</span><span class="n">-build</span> <span class="p">-</span><span class="n">-preset</span> <span class="n">Debug</span>
+<span class="n">STM32_Programmer_CLI</span> <span class="n">-c</span> <span class="n">port</span><span class="p">=</span><span class="n">SWD</span> <span class="n">-w</span> <span class="n">build</span><span class="p">/</span><span class="n">Debug</span><span class="p">/</span><span class="n">MDD</span><span class="p">.</span><span class="n">elf</span> <span class="n">-v</span> <span class="n">-rst</span>
+</code></pre></div>
+<p>コマンドが見つからない場合は、VS Code を再起動するか、STM32CubeCLT のインストール先にある <code>STM32CubeProgrammer/bin</code> が PATH に含まれているか確認してください。</p>
+<h3 id="_4">参考資料</h3>
 <ul>
 <li><a href="https://qiita.com/usashirou/items/98f006b6f51844814669">Qiita: STM32 VS code extensionを使ってみよう</a></li>
 <li><a href="https://www.youtube.com/watch?v=aWMni01XGeI">YouTube: Get started with STM32Cube for VS Code</a></li>
