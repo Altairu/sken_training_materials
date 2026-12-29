@@ -1,5 +1,6 @@
 # filepath: /home/altair/sken_training_materials/mkdocs.yml
 site_name: Sken 技術資料
+site_url: https://altairu.github.io/sken_training_materials/
 
 nav:
   - ホーム画面: index.md 
