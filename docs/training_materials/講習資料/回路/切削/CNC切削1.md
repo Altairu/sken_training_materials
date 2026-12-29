@@ -115,7 +115,11 @@ Gerber/
 
 ### 4.1 ダウンロード
 
-以下のGitHub Releasesページを開く。
+公式ホームページからインストール
+[https://altairu.github.io/AltairCAM/index.html](https://altairu.github.io/AltairCAM/index.html)
+
+
+もしくはのGitHub Releasesページを開く。
 
 [https://github.com/Altairu/AltairCAM/releases](https://github.com/Altairu/AltairCAM/releases)
 
