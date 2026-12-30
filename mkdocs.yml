@@ -137,6 +137,7 @@ nav:
 theme:
   name: material
   variant: modern
+  custom_dir: overrides
   language: ja
   font:
     text: Noto Sans JP
