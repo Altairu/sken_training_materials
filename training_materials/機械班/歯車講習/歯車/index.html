@@ -5545,11 +5545,161 @@
   
 
 
+<style>
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 1em 0 1.5em;
+}
+.gear-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 1em 0 1.5em;
+}
+.gear-card {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.gear-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+.gear-card figcaption {
+  margin-top: 8px;
+  font-size: 0.85em;
+  color: #334155;
+  line-height: 1.4;
+}
+.gear-single {
+  max-width: 440px;
+  margin: 1em 0 1.5em;
+}
+.gear-single img {
+  height: auto;
+  max-height: 280px;
+}
+</style>
+
 <h1 id="_1">歯車講習：基礎知識と設計・選定のガイドライン</h1>
 <h2 id="1">1. 歯車（ギヤ）とは</h2>
 <p>伝動車の周囲に歯形を付け、確実な動力伝達を可能にした機械要素です。JIS表記では「ギヤ」と呼ばれます。主な用途は減速・増速、回転方向の変換、動力の分割などです。</p>
 <h2 id="2">2. 歯車の種類</h2>
-<p><img alt="alt text" src="../image-1.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">分類</th>
+<th style="text-align: left;">種類</th>
+<th style="text-align: left;">説明</th>
+<th style="text-align: center;">スラスト力</th>
+<th style="text-align: center;">伝達効率 (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">平行軸</td>
+<td style="text-align: left;">平歯車（スパーギヤ）</td>
+<td style="text-align: left;">最も多く使われている。安価で扱いやすい。NCで作れる。</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">98.0〜99.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">平行軸</td>
+<td style="text-align: left;">はすば歯車（ヘリカルギヤ）</td>
+<td style="text-align: left;">「はす」＝「斜」。歯が斜めの平歯車。平歯車に比べ騒音が少ない。</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">98.0〜99.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">平行軸</td>
+<td style="text-align: left;">やまば歯車（ダブルヘリカルギヤ）</td>
+<td style="text-align: left;">はすば歯車を2つ合わせることで静音性を維持し、スラスト力を消した。</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">98.0〜99.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">平行軸</td>
+<td style="text-align: left;">内歯車（インターナルギヤ）</td>
+<td style="text-align: left;">内側に歯が切ってある。ギヤボなどの遊星歯車装置に使われる。</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">98.0〜99.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">平行軸</td>
+<td style="text-align: left;">ラック / はすばラック</td>
+<td style="text-align: left;">棒材に歯が切ってある。直動部分に使う。</td>
+<td style="text-align: center;">○（はすば）</td>
+<td style="text-align: center;">98.0〜99.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">交差軸（90°）</td>
+<td style="text-align: left;">すぐばかさ歯車</td>
+<td style="text-align: left;">歯筋が直線のかさ歯車。</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">98.0〜99.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">交差軸（90°）</td>
+<td style="text-align: left;">マイタ</td>
+<td style="text-align: left;">歯数が同じペアのすぐばかさ歯車。</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">98.0〜99.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">交差軸（90°）</td>
+<td style="text-align: left;">まがりばかさ歯車</td>
+<td style="text-align: left;">歯筋がねじれているかさ歯車。</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">98.0〜99.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">交差軸（90°）</td>
+<td style="text-align: left;">スパイラルマイタ</td>
+<td style="text-align: left;">歯筋がねじれているマイタ。</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">98.0〜99.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">交差軸（90°）</td>
+<td style="text-align: left;">ゼロールかさ歯車</td>
+<td style="text-align: left;">ねじれ角が10°以下のまがりばかさ歯車。</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">98.0〜99.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">食い違い軸</td>
+<td style="text-align: left;">ウォームギヤ</td>
+<td style="text-align: left;">入力側の歯車。「条数」＝「歯筋の数」。</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">30.0〜90.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">食い違い軸</td>
+<td style="text-align: left;">ウォームホイール</td>
+<td style="text-align: left;">出力側の歯車。ウォームの条数に依存せず噛み合う。</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">30.0〜90.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">食い違い軸</td>
+<td style="text-align: left;">ねじ歯車</td>
+<td style="text-align: left;">円筒歯車を食い違い軸に利用するときの名称（はすば-はすば、はすば-平）。</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">70.0〜95.0</td>
+</tr>
+</tbody>
+</table>
 <h2 id="3">3. 歯車の基本用語と計算式</h2>
 <p>歯の大きさの単位には、主にISO規格の<strong>モジュール</strong>が使われます。</p>
 <h3 id="m">モジュール (<span class="arithmatex">\(m\)</span>)</h3>
@@ -5580,7 +5730,13 @@
 </tbody>
 </table>
 <h3 id="_2">歯車の直径と計算式</h3>
-<p><img alt="alt text" src="../image-2.png" /></p>
+<div class="gear-single">
+  <figure class="gear-card">
+    <img src="../../image-2.png" alt="歯車の各部名称と直径">
+    <figcaption>歯車の各部名称と直径</figcaption>
+  </figure>
+</div>
+
 <p>設計時の噛み合いは「基準円」をベースに考えます。</p>
 <ul>
 <li><strong>基準円直径</strong>: <span class="arithmatex">\(d = zm\)</span> （<span class="arithmatex">\(z\)</span>: 歯数）</li>
@@ -5605,12 +5761,21 @@
 </div>
 <h2 id="5">5. 歯車の計算</h2>
 <h3 id="_3">減速比</h3>
-<p><img alt="alt text" src="../image-3.png" /></p>
 <ul>
 <li><strong>1段歯車対</strong>: <span class="arithmatex">\(R = \frac{z_2}{z_1}\)</span> （駆動側 <span class="arithmatex">\(z_1\)</span>, 被動側 <span class="arithmatex">\(z_2\)</span>）</li>
 <li><strong>2段歯車列</strong>: <span class="arithmatex">\(R = \frac{z_2}{z_1} \times \frac{z_4}{z_3}\)</span></li>
 </ul>
-<p><img alt="alt text" src="../image-4.png" /></p>
+<div class="gear-grid">
+  <figure class="gear-card">
+    <img src="../../image-3.png" alt="1段歯車対の噛み合い図">
+    <figcaption>1段歯車対（歯数と回転方向）</figcaption>
+  </figure>
+  <figure class="gear-card">
+    <img src="../../image-4.png" alt="2段歯車列の正面図と上面図">
+    <figcaption>2段歯車列（正面図と上面図）</figcaption>
+  </figure>
+</div>
+
 <h3 id="_4">伝達トルクと効率</h3>
 <p>トルクは減速比に比例して増大しますが、摩擦による<strong>伝達効率</strong>（減衰）を考慮する必要があります。</p>
 <table>
@@ -5638,30 +5803,117 @@
 <p class="admonition-title">効率の減衰</p>
 <p>多段ギヤやウォームギヤでは効率が50%程度まで落ちることがあります。
 <strong>出力トルク = 入力トルク × 減速比 × 伝達効率</strong></p>
-<p><img alt="alt text" src="../image-5.png" /></p>
-<p><em>IG32 1:100ギヤヘッド(朱雀技研より)</em></p>
-<p><img alt="alt text" src="../image-6.png" /></p>
+<p><strong>IG32 1:100 ギヤヘッド仕様例（朱雀技研より）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">仕様</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ラジアルすきま</td>
+<td style="text-align: left;">0.08mm以下</td>
+</tr>
+<tr>
+<td style="text-align: left;">スラストすきま</td>
+<td style="text-align: left;">0.3mm以下</td>
+</tr>
+<tr>
+<td style="text-align: left;">バックラッシュ（無負荷時）</td>
+<td style="text-align: left;">2.5°以下</td>
+</tr>
+<tr>
+<td style="text-align: left;">使用周辺温度</td>
+<td style="text-align: left;">-10℃〜+60℃</td>
+</tr>
+<tr>
+<td style="text-align: left;">使用周辺湿度</td>
+<td style="text-align: left;">20%〜85%RH</td>
+</tr>
+<tr>
+<td style="text-align: left;">効率</td>
+<td style="text-align: left;">60%</td>
+</tr>
+<tr>
+<td style="text-align: left;">重量</td>
+<td style="text-align: left;">147g</td>
+</tr>
+</tbody>
+</table>
+<p><strong>減速比 <span class="arithmatex">\(R\)</span> による回転数・トルクの変化</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: center;">初段歯車</th>
+<th style="text-align: center;">最終歯車（減速比 <span class="arithmatex">\(R\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">回転数</td>
+<td style="text-align: center;"><span class="arithmatex">\(N\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\frac{N}{R}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">トルク</td>
+<td style="text-align: center;"><span class="arithmatex">\(T\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(RT \times \text{伝達効率}\)</span></td>
+</tr>
+</tbody>
+</table>
 </div>
 <h2 id="6">6. 設計上の注意</h2>
 <h3 id="_5">歯車にかかる力（スラスト力）</h3>
-<p><img alt="alt text" src="../image-7.png" /></p>
+<div class="gear-single">
+  <figure class="gear-card">
+    <img src="../../image-7.png" alt="歯車にかかるスラスト力">
+    <figcaption>歯車にかかるスラスト力</figcaption>
+  </figure>
+</div>
+
 <p>ヘリカルギヤやウォームギヤなどの「ねじれ」がある歯車では、軸方向の力（スラスト力）が発生します。
 * <strong>対策</strong>: ラジアルベアリングだけでなく、<strong>スラストベアリング</strong>等を併用して荷重を受け止めましょう。</p>
 <h3 id="_6">バックラッシ（遊び）</h3>
-<p><img alt="alt text" src="../image-8.png" /></p>
-<p>基準円同士を完全に密着させると「焼き付き」の原因になります。</p>
-<p><img alt="alt text" src="../image-9.png" /></p>
-<p>意図的な微小な遊び（バックラッシ）が必要です。</p>
+<p>基準円同士を完全に密着させると「焼き付き」の原因になります。意図的な微小な遊び（バックラッシ）が必要です。</p>
+<div class="gear-grid">
+  <figure class="gear-card">
+    <img src="../../image-8.png" alt="バックラッシなし（基準円密着）">
+    <figcaption>バックラッシなし（基準円密着）</figcaption>
+  </figure>
+  <figure class="gear-card">
+    <img src="../../image-9.png" alt="バックラッシあり（微小な隙間）">
+    <figcaption>バックラッシあり（微小な隙間）</figcaption>
+  </figure>
+</div>
+
 <h4 id="_7">設定方法</h4>
 <ol>
 <li><strong>メーカーのデータシート</strong>: KHK等のページにある「バックラッシ上限・下限」を利用。</li>
 </ol>
-<p><img alt="alt text" src="../image-10.png" /></p>
+<div class="gear-single">
+  <figure class="gear-card">
+    <img src="../../image-10.png" alt="KHKデータシートのバックラッシ記載例">
+    <figcaption>データシートにおけるバックラッシ記載例</figcaption>
+  </figure>
+</div>
+
 <ol>
 <li><strong>組立距離</strong>: かさ歯車等は、指定の距離で組むと適切な遊びが確保されます。</li>
 </ol>
-<p><img alt="alt text" src="../image-11.png" /></p>
-<p><img alt="alt text" src="../image-12.png" /></p>
+<div class="gear-grid">
+  <figure class="gear-card">
+    <img src="../../image-11.png" alt="ラック＆ピニオンの組立距離">
+    <figcaption>ラック＆ピニオンの組立距離</figcaption>
+  </figure>
+  <figure class="gear-card">
+    <img src="../../image-12.png" alt="かさ歯車の組立距離">
+    <figcaption>かさ歯車の組立距離</figcaption>
+  </figure>
+</div>
+
 <h2 id="7">7. 特殊な歯車</h2>
 <h3 id="_8">ウォームギヤ</h3>
 <ul>
@@ -5672,7 +5924,13 @@
 <ul>
 <li><strong>特徴</strong>: 伝達方向を90度変更。軸方向の遊び管理が重要。</li>
 </ul>
-<p><img alt="alt text" src="../image-13.png" /></p>
+<div class="gear-single">
+  <figure class="gear-card">
+    <img src="../../image-13.png" alt="かさ歯車の組立距離と軸方向の遊び">
+    <figcaption>かさ歯車の組立距離と軸方向の遊び</figcaption>
+  </figure>
+</div>
+
 <h2 id="8">8. ギヤボックスとギヤヘッド</h2>
 <h3 id="_10">設計・製作のコツ</h3>
 <ul>
@@ -5680,20 +5938,19 @@
 <li>軸方向のガタをスペーサー等で抑える（目標精度 0.1mm）。</li>
 <li>軸受には可能な限りベアリングを使用する（効率向上）。</li>
 </ul>
-<p><img alt="alt text" src="../image-14.png" /></p>
+<div class="gear-single">
+  <figure class="gear-card">
+    <img src="../../image-14.png" alt="かさ歯車の軸受配置断面図">
+    <figcaption>かさ歯車の軸受配置（スラスト＋ラジアル）</figcaption>
+  </figure>
+</div>
+
 <h3 id="_11">市販ギヤヘッドの種類</h3>
 <ul>
 <li><strong>タミヤ</strong>: 安価だが欠けやすい。</li>
-</ul>
-<p><img alt="alt text" src="../image-15.png" /></p>
-<ul>
 <li><strong>ツカサ電工 (KUシリーズ)</strong>: 頑丈だがピニオンの予備が作りにくい。</li>
-</ul>
-<p><img alt="alt text" src="../image-16.png" /></p>
-<ul>
 <li><strong>IGシリーズ (Shayang)</strong>: 出力軸が中心にあり使いやすい。</li>
 </ul>
-<p><img alt="alt text" src="../image-17.png" /></p>
 
 
 

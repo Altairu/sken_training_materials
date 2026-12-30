@@ -5311,9 +5311,52 @@
   
 
 
+<style>
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 1em 0 1.5em;
+}
+.material-card {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.material-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+.material-card figcaption {
+  margin-top: 8px;
+  font-size: 0.85em;
+  color: #334155;
+  line-height: 1.4;
+}
+.material-single {
+  max-width: 280px;
+  margin: 1em 0 1.5em;
+}
+</style>
+
 <h1 id="_1">材料講習：ロボット製作における材料選定と設計</h1>
 <p>機械班にとって材料選定は極めて重要です。不適切な選定は、部品の<strong>破断、割れ、曲がり</strong>といった致命的な故障を招きます。</p>
-<p><img alt="alt text" src="../image.png" /></p>
+<div class="material-single">
+  <figure class="material-card">
+    <img src="../../image.png" alt="不適切な材料選定による部品破損の例">
+    <figcaption>不適切な材料選定による部品破損の例</figcaption>
+  </figure>
+</div>
+
 <h2 id="1">1. 金属材料の特徴と用途</h2>
 <h3 id="_2">鋼鉄材料（ステンレス・炭素鋼）</h3>
 <p>強度が必要な回転軸や構造部に使用します。</p>
@@ -5343,77 +5386,121 @@
 </tr>
 </tbody>
 </table>
-<p>SUS303</p>
-<p><img alt="alt text" src="../image-1.png" /></p>
-<p>SUS304</p>
-<p><img alt="alt text" src="../image-2.png" /></p>
-<p>S45C</p>
-<p><img alt="alt text" src="../image-3.png" /></p>
+<div class="material-grid">
+  <figure class="material-card">
+    <img src="../../image-1.png" alt="SUS303 ステンレス軸">
+    <figcaption>SUS303（ステンレス軸）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-2.png" alt="SUS304 ステンレス平ワッシャー">
+    <figcaption>SUS304（平ワッシャー）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-3.png" alt="S45C 黒染めスリットカラー">
+    <figcaption>S45C（黒染めスリットカラー）</figcaption>
+  </figure>
+</div>
+
 <h3 id="_3">銅材料</h3>
 <ul>
 <li><strong>CAC系</strong>: 鉄より重いが、耐圧性・耐摩耗性に優れる。用途：ウォームホイール。</li>
-</ul>
-<p><img alt="alt text" src="../image-4.png" /></p>
-<ul>
 <li><strong>黄銅（真鍮）</strong>: 鉄より重く、加工性に優れる。用途：スペーサー。</li>
 </ul>
-<p><img alt="alt text" src="../image-5.png" /></p>
+<div class="material-grid">
+  <figure class="material-card">
+    <img src="../../image-4.png" alt="CAC系銅合金ウォームホイールとウォームギヤ">
+    <figcaption>CAC系（ウォームホイールとウォームギヤ）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-5.png" alt="黄銅（真鍮）六角スペーサー">
+    <figcaption>黄銅（六角スペーサー）</figcaption>
+  </figure>
+</div>
+
 <h3 id="_4">アルミニウム合金</h3>
 <p>アルミは番台（JIS規格）によって性質が大きく異なります。</p>
 <ul>
-<li>
-<p><strong>A1000系</strong>: 純アルミ。強度が低くNC加工不可。ロボコンではほぼ不採用。</p>
-</li>
-<li>
-<p><strong>A2017 (ジュラルミン)</strong>: 強度が高くNC加工に適す。用途：NC部品、軸。</p>
-</li>
-</ul>
-<p><img alt="alt text" src="../image-6.png" /></p>
-<p><img alt="alt text" src="../image-7.png" /></p>
-<ul>
+<li><strong>A1000系</strong>: 純アルミ。強度が低くNC加工不可。ロボコンではほぼ不採用。</li>
+<li><strong>A2017 (ジュラルミン)</strong>: 強度が高くNC加工に適す。用途：NC部品、軸。</li>
 <li><strong>A5000系</strong>: 溶接可能で加工しやすいがNC加工には不向き。用途：自作シリンダ部品。</li>
-</ul>
-<p><img alt="alt text" src="../image-8.png" /></p>
-<ul>
 <li><strong>A6000系</strong>: 耐食性に優れる。用途：角パイプ、丸棒などの市販形状。</li>
-</ul>
-<p><img alt="alt text" src="../image-9.png" /></p>
-<p><img alt="alt text" src="../image-10.png" /></p>
-<ul>
 <li><strong>A7075 (超々ジュラルミン)</strong>: アルミの中で最強だが高価。用途：高負荷な平板NC部品。</li>
 </ul>
-<p><img alt="alt text" src="../image-11.png" /></p>
+<div class="material-grid">
+  <figure class="material-card">
+    <img src="../../image-6.png" alt="A2017 NC部品">
+    <figcaption>A2017（NC部品）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-7.png" alt="A2017 丸軸">
+    <figcaption>A2017（丸軸）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-8.png" alt="A5000系 丸棒">
+    <figcaption>A5000系（丸棒）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-9.png" alt="A6000系 角パイプ">
+    <figcaption>A6000系（角パイプ）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-10.png" alt="A6000系 丸棒">
+    <figcaption>A6000系（丸棒）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-11.png" alt="A7075 高負荷NC部品">
+    <figcaption>A7075（高負荷NC部品）</figcaption>
+  </figure>
+</div>
+
 <h2 id="2">2. 樹脂・複合材料の特徴と用途</h2>
 <h3 id="_5">一般樹脂</h3>
 <ul>
 <li><strong>ABS</strong>: 耐衝撃性に優れ加工しやすい。用途：3Dプリンタ用フィラメント。</li>
-</ul>
-<p><img alt="alt text" src="../image-12.png" /></p>
-<ul>
 <li><strong>MCナイロン</strong>: 耐摩耗性に優れる。用途：青い歯車、スライドパーツ。</li>
-</ul>
-<p><img alt="alt text" src="../image-13.png" /></p>
-<ul>
 <li><strong>アクリル</strong>: 透明度が高いが衝撃に弱く割れやすい。用途：看板、外装。</li>
-</ul>
-<p><img alt="alt text" src="../image-14.png" /></p>
-<ul>
 <li><strong>ポリカーボネート</strong>: 高強度・高耐衝撃性で透明。用途：透明なNC部品（機体カバーなど）。</li>
-</ul>
-<p><img alt="alt text" src="../image-15.png" /></p>
-<ul>
 <li><strong>ジュラコン (POM)</strong>: 切削性が極めて高く滑りが良い。用途：スペーサー、滑り軸受。</li>
-</ul>
-<p><img alt="alt text" src="../image-16.png" /></p>
-<ul>
 <li><strong>塩化ビニル</strong>: 安価で加工しやすい。用途：NC部品、自作エアシリンダ。</li>
 </ul>
-<p><img alt="alt text" src="../image-17.png" /></p>
+<div class="material-grid">
+  <figure class="material-card">
+    <img src="../../image-12.png" alt="ABS 3Dプリンタ用フィラメント">
+    <figcaption>ABS（3Dプリンタ用フィラメント）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-13.png" alt="MCナイロン 青い平歯車">
+    <figcaption>MCナイロン（平歯車）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-14.png" alt="透明アクリル板">
+    <figcaption>アクリル（透明板）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-15.png" alt="透明ポリカーボネート板">
+    <figcaption>ポリカーボネート（透明板）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-16.png" alt="ジュラコン（POM）白丸棒">
+    <figcaption>ジュラコン / POM（丸棒）</figcaption>
+  </figure>
+  <figure class="material-card">
+    <img src="../../image-17.png" alt="塩化ビニル NC部品">
+    <figcaption>塩化ビニル（NC部品）</figcaption>
+  </figure>
+</div>
+
 <h3 id="_6">樹脂複合材料</h3>
 <ul>
 <li><strong>CFRP (炭素繊維強化プラスチック)</strong>: 極めて軽量かつ高強度だが、高価で加工が困難。用途：パイプ、軽量フレーム。</li>
 </ul>
-<p><img alt="alt text" src="../image-19.png" /></p>
+<div class="material-single">
+  <figure class="material-card">
+    <img src="../../image-19.png" alt="CFRP カーボン角パイプとカーボン板">
+    <figcaption>CFRP（角パイプ・プレート）</figcaption>
+  </figure>
+</div>
+
 <h2 id="3">3. 設計と「たわみ計算」</h2>
 <p>材料は、機構の設計完了後に「かかる力」や「場所」を考慮して仮選択します。重量オーバーなどの問題があれば適宜変更します。</p>
 <h3 id="_7">たわみ計算による検証</h3>
