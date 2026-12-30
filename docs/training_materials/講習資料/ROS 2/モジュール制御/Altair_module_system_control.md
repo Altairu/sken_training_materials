@@ -1,6 +1,6 @@
 # Altair_module_system_control
 
-[https://github.com/Altairu/Altair_module_system_control](https://github.com/Altairu/Altair_module_system_control)
+[Altair_module_system_control公式ページ](https://altairu.github.io/Altair_module_system_control/)
 
 Altair Module System の各モジュールを Windows 11 上の軽量ネイティブアプリとして制御するための統合制御システムです。
 Node.js や npm や ROS 2 環境を必要とせず、Rust と Tauri v2 でビルドされた単一の実行ファイル `altair_module_system_control.exe` で動作します。
