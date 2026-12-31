@@ -5333,6 +5333,46 @@
   
 
 
+<style>
+.trans-card {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.trans-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.trans-card figcaption {
+  margin-top: 8px;
+  font-size: 0.85em;
+  color: #334155;
+  line-height: 1.4;
+}
+.trans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 1em 0 1.5em;
+}
+.trans-grid img {
+  height: 220px;
+  object-fit: contain;
+}
+.trans-wide {
+  max-width: 680px;
+  margin: 1em 0 1.5em;
+}
+</style>
+
 <h1 id="_1">伝達講習：動力伝達機構の基礎とタイミングベルト設計</h1>
 <h2 id="1">1. はじめに</h2>
 <p>モータなどの動力源により発生したエネルギーを伝えなければ、機械は動作しません。動力伝達機構の代表的なものとして、以下の3つがあります。</p>
@@ -5416,11 +5456,32 @@
 <p>ここを使用する理由として
 - ベルト幅、ベルト周長、歯の部分の大きさ形状がすぐにわかり設計しやすい。
 - プーリの図面もサイトからCADデータが入手できたり、MonotaROにのっているのでそこからCADを書いて自分で好きな葉数、安価、軽量なプーリが自作できる。</p>
-<p><img alt="alt text" src="../image.png" /></p>
+<div class="trans-wide">
+  <figure class="trans-card">
+    <img src="../../image.png" alt="MonotaRO でのタイミングベルト仕様確認例">
+    <figcaption>MonotaRO でのタイミングベルト仕様確認例</figcaption>
+  </figure>
+</div>
+
 <h3 id="33">3.3 計算式</h3>
-<p><img alt="alt text" src="../image-1.png" /></p>
-<p><img alt="alt text" src="../image-2.png" /></p>
-<p><img alt="alt text" src="../image-3.png" /></p>
+<div class="trans-wide" style="max-width: 640px;">
+  <figure class="trans-card">
+    <img src="../../image-1.png" alt="タイミングプーリの各部寸法記号">
+    <figcaption>タイミングプーリの各部寸法記号</figcaption>
+  </figure>
+</div>
+
+<div class="trans-grid">
+  <figure class="trans-card">
+    <img src="../../image-2.png" alt="S5M プーリ歯溝形状の寸法例">
+    <figcaption>S5M プーリ歯溝形状の寸法例</figcaption>
+  </figure>
+  <figure class="trans-card">
+    <img src="../../image-3.png" alt="ベルト・プーリの各部呼称と PLD">
+    <figcaption>ベルト・プーリの各部呼称と PLD</figcaption>
+  </figure>
+</div>
+
 <p>プーリの設計には以下の計算式を用います。</p>
 <div class="arithmatex">\[ピッチ円直径 (PD) = \frac{P \times N}{\pi}\]</div>
 <div class="arithmatex">\[歯先円直径 (OD) = PD - 2 \times PLD\]</div>

@@ -5333,6 +5333,37 @@
   
 
 
+<style>
+.shaft-card {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: center;
+}
+.shaft-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.shaft-card figcaption {
+  margin-top: 8px;
+  font-size: 0.85em;
+  color: #334155;
+  line-height: 1.4;
+}
+.shaft-single {
+  max-width: 440px;
+  margin: 1em 0 1.5em;
+}
+.shaft-wide {
+  max-width: 680px;
+  margin: 1em 0 1.5em;
+}
+</style>
+
 <h1 id="_1">軸締結手法の比較と特徴</h1>
 <p>ロボット製作における軸と部品（プーリ、ギヤ、アーム等）の締結方法について、それぞれの利点・欠点をまとめます.</p>
 <h2 id="1">1. 代表的な締結手法</h2>
@@ -5342,28 +5373,52 @@
 <li><strong>利点</strong>: 手軽でコンパクト。着脱が容易で、安価に構成できる。</li>
 <li><strong>欠点</strong>: 固定力が弱く、高トルクがかかる場所には不向き。</li>
 </ul>
-<p><img alt="alt text" src="../image.png" /></p>
+<div class="shaft-single">
+  <figure class="shaft-card">
+    <img src="../../image.png" alt="いもネジ ＋ Dカットの断面図">
+    <figcaption>いもネジ ＋ Dカット</figcaption>
+  </figure>
+</div>
+
 <h3 id="_2">全貫通 ＋ ネジまたはピン</h3>
 <p>軸と部品を貫通させ、ボルトやピンを通す方法です。</p>
 <ul>
 <li><strong>利点</strong>: 強度が高く、部品点数を少なく抑えられる。</li>
 <li><strong>欠点</strong>: 軸と穴の両方に高い加工精度が求められる。穴が広がるとガタつきの原因になるため注意が必要。</li>
 </ul>
-<p><img alt="alt text" src="../image-1.png" /></p>
+<div class="shaft-single">
+  <figure class="shaft-card">
+    <img src="../../image-1.png" alt="全貫通 ＋ ネジまたはピンの断面図">
+    <figcaption>全貫通 ＋ ネジまたはピン</figcaption>
+  </figure>
+</div>
+
 <h3 id="_3">スリットカラー（クランプ方式）</h3>
 <p>部品に切り込みを入れ、ネジの締め付け力で軸を保持する方法です。</p>
 <ul>
 <li><strong>利点</strong>: 軸への接触面積が広く保持力が高い。軸の加工が不要で、着脱も容易。</li>
 <li><strong>欠点</strong>: 部品単価が高い。締めすぎると本体やネジを破損させる恐れがある。</li>
 </ul>
-<p><img alt="alt text" src="../image-2.png" /></p>
+<div class="shaft-single">
+  <figure class="shaft-card">
+    <img src="../../image-2.png" alt="スリットカラー（クランプ方式）の正面図">
+    <figcaption>スリットカラー（クランプ方式）</figcaption>
+  </figure>
+</div>
+
 <h3 id="d_1">穴のDカット</h3>
 <p>部品側の穴形状そのものをD型にする方法です。</p>
 <ul>
 <li><strong>利点</strong>: 非常に強度が高く、バランスが良い。</li>
 <li><strong>欠点</strong>: 加工難易度が高く時間がかかる。部品が重くなりやすく、着脱にも手間がかかる。</li>
 </ul>
-<p><img alt="alt text" src="../image-3.png" /></p>
+<div class="shaft-single">
+  <figure class="shaft-card">
+    <img src="../../image-3.png" alt="穴のDカット（押さえ板締結）の断面図">
+    <figcaption>穴のDカット（押さえ板締結）</figcaption>
+  </figure>
+</div>
+
 <h2 id="2">2. 抜け止め・固定用パーツ</h2>
 <h3 id="c">Cリング（止め輪）</h3>
 <p>軸の溝にはめ込んで横方向の移動を制限します。取り付け・取り外しには専用工具（スナップリングプライヤー）が必要です。</p>
@@ -5371,7 +5426,13 @@
 <li><strong>特徴</strong>: 相当な負荷がかかっても耐えられる。Dカットやタップ加工よりも工程が楽な場合がある。</li>
 <li><strong>注意</strong>: 旋盤での溝加工（突っ切り）をミスするとリカバリーが困難。</li>
 </ul>
-<p><img alt="alt text" src="../image-4.png" /></p>
+<div class="shaft-single">
+  <figure class="shaft-card">
+    <img src="../../image-4.png" alt="Cリング（止め輪）と軸の溝">
+    <figcaption>Cリング（止め輪）と軸の溝</figcaption>
+  </figure>
+</div>
+
 <h3 id="_4">ピンの種類と特徴</h3>
 <p>用途に応じて使い分けます。</p>
 <table>
@@ -5400,14 +5461,26 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="alt text" src="../image-6.png" /></p>
+<div class="shaft-wide">
+  <figure class="shaft-card">
+    <img src="../../image-6.png" alt="代表的なピンの形状比較（割りピン・テーパピン・平行ピン・スプリングピン）">
+    <figcaption>代表的なピンの形状比較</figcaption>
+  </figure>
+</div>
+
 <h2 id="3">3. 特定部位の設計ノウハウ</h2>
 <h3 id="_5">リンクの関節部分</h3>
 <ul>
 <li>角パイプ等の間に必ず<strong>ワッシャー</strong>を挟むこと。これがないと滑りが悪くなり、動作に支障が出ます。</li>
 <li>端部には必ずワッシャーを2枚挟み、クリアランスを適切に管理します（例：0.25mm × 2 = 0.5mm）。</li>
 </ul>
-<p><img alt="alt text" src="../image-5.png" /></p>
+<div class="shaft-single">
+  <figure class="shaft-card">
+    <img src="../../image-5.png" alt="リンクの関節部分とワッシャー配置">
+    <figcaption>リンクの関節部分とワッシャー配置</figcaption>
+  </figure>
+</div>
+
 <h3 id="_6">軸へのタップ加工</h3>
 <ul>
 <li>軸の端面にネジ穴を立てる方法。旋盤のみで完結するため工程が楽です。</li>
