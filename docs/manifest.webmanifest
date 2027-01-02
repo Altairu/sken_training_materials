@@ -1,0 +1,32 @@
+{
+  "id": "/sken_training_materials/",
+  "name": "Sken 技術資料",
+  "short_name": "Sken資料",
+  "description": "Sken 技術資料 / 講習資料まとめ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "ja",
+  "theme_color": "#546e7a",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
