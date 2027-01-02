@@ -171,6 +171,9 @@ theme:
     - search.highlight
 
 extra:
+  analytics:
+    provider: google
+    property: G-QHRQMGJ6EL
   consent:
     title: Cookie consent
     description:
