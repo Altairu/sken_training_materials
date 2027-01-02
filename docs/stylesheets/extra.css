@@ -1,0 +1,9 @@
+/* タグ / パンくず / バッジ / 仕様ラベルなどの短い要素に等幅フォントを適用 */
+.md-tag,
+.md-path,
+.md-source__facts,
+.md-version,
+.md-typeset kbd,
+.md-typeset .md-badge {
+  font-family: var(--md-code-font), var(--md-text-font), monospace;
+}

@@ -140,7 +140,7 @@ theme:
   custom_dir: overrides
   language: ja
   font:
-    text: Noto Sans JP
+    text: Zen Kaku Gothic New
     code: JetBrains Mono
   palette:
     - scheme: default
@@ -196,6 +196,8 @@ extra:
 copyright: "&copy; 2026-2027 Altair"
 repo_url: https://github.com/Altairu/sken_training_materials
 repo_name: Altairu/sken_training_materials
+extra_css:
+  - stylesheets/extra.css
 extra_javascript:
   - js/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
